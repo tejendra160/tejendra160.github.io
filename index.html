@@ -1,1 +1,1133 @@
-Ecohydrology
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tejendra Kandel, Ecohydrology Research</title>
+<meta name="claude:search" content="Personal academic website of Tejendra Kandel, a Ph.D. candidate in ecohydrology at the University of Virginia. Features an animated Himalayan hero, an illustrated watershed map with clickable icons that jump to each section,  count-up statistics, a featured 2026 Ecohydrology paper with copy-citation tools, a publications and conference chart, filterable projects with detail dialogs, an expandable experience timeline, skills search, and references. Other names: researcher portfolio, academic CV website, geospatial ecohydrology profile.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600;6..72,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Palette: forest, river and a warm ember accent. Light tokens are defined first. */
+  --bg:#f4f7f2; --surface:#ffffff; --ink:#17221e; --muted:#55645e;
+  --line:#d6dfd8; --forest:#2c5a4c; --water:#1b6d89; --ember:#c2702a; --chip:#e4ece6;
+  --display:"Newsreader", Georgia, "Times New Roman", serif;
+  --body:"IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono:"IBM Plex Mono", ui-monospace, Menlo, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0d1512; --surface:#152119; --ink:#e5eee8; --muted:#9bb1a7;
+    --line:#2a3c35; --forest:#7fbca8; --water:#7fcde6; --ember:#e8a866; --chip:#1b2a24;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0d1512; --surface:#152119; --ink:#e5eee8; --muted:#9bb1a7;
+  --line:#2a3c35; --forest:#7fbca8; --water:#7fcde6; --ember:#e8a866; --chip:#1b2a24;
+  color-scheme: dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.6}
+a{color:var(--water)}
+:focus-visible{outline:2px solid var(--ember);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:var(--display);font-weight:600;line-height:1.15;text-wrap:balance;margin:0}
+h2{font-size:clamp(30px,4.4vw,44px);margin-bottom:10px}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--forest);margin:0 0 8px}
+.lede{color:var(--muted);max-width:62ch;margin:0}
+section{padding:84px 0;border-top:1px solid var(--line)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-size:15px;text-decoration:none;cursor:pointer;transition:transform .15s ease,border-color .15s ease,background .15s ease}
+.btn:hover{border-color:var(--forest);transform:translateY(-1px)}
+.btn.primary{background:var(--forest);border-color:var(--forest);color:#fff}
+.btn.primary:hover{filter:brightness(1.08)}
+.btn.ghost{background:transparent}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:inherit;font-size:13px;padding:7px 14px;border-radius:999px;background:var(--chip);border:1px solid var(--line);color:var(--ink);cursor:pointer;transition:background .15s ease}
+.chip:hover{border-color:var(--forest)}
+.chip[aria-pressed="true"]{background:var(--forest);border-color:var(--forest);color:#fff}
+.tag{font-family:var(--mono);font-size:11px;padding:3px 9px;border-radius:999px;background:var(--chip);color:var(--muted)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px}
+.search{font:inherit;padding:11px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);width:min(380px,100%)}
+.search:focus{border-color:var(--forest);outline:none;box-shadow:0 0 0 3px color-mix(in srgb,var(--forest) 25%,transparent)}
+
+/* Progress bar */
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--forest),var(--water),var(--ember));z-index:30}
+
+/* Header */
+header.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:60px;flex-wrap:wrap}
+nav ul{display:flex;gap:4px 18px;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+nav a{color:var(--muted);text-decoration:none;font-size:14px;padding:4px 0;border-bottom:2px solid transparent}
+nav a.active,nav a:hover{color:var(--ink);border-bottom-color:var(--ember)}
+.mark{font-family:var(--display);font-weight:700;font-size:20px;text-decoration:none;color:var(--ink)}
+.tools{display:flex;gap:8px}
+.pill{font:inherit;font-size:13px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.pill kbd{font-family:var(--mono);font-size:11px;color:var(--muted)}
+
+/* Hero */
+.hero{position:relative;overflow:hidden;padding:100px 0 88px;border-top:0}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+.hero .wrap{position:relative;z-index:1}
+.hero h1{font-size:clamp(46px,8vw,86px);margin:10px 0 14px;letter-spacing:-.01em}
+.hero .role{font-size:19px;color:var(--forest);font-weight:500;margin:0 0 18px}
+.hero .lede{font-size:18px;max-width:58ch}
+.hero .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.hero .meta{margin-top:22px;color:var(--muted);font-size:14px;font-family:var(--mono)}
+
+/* Stats */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-top:-40px;position:relative;z-index:2}
+.stat{padding:18px 20px}
+.stat .n{font-family:var(--display);font-size:42px;font-weight:600;color:var(--forest);line-height:1}
+.stat .l{font-size:14px;color:var(--muted);margin-top:6px}
+
+/* About */
+.about{display:grid;grid-template-columns:1.6fr 1fr;gap:44px;align-items:start}
+.about p{max-width:66ch}
+.facts dl{margin:0;display:grid;gap:16px}
+.facts dt{font-family:var(--mono);font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.facts dd{margin:3px 0 0}
+
+/* Research diagram */
+.flow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:30px 0 18px}
+.node{font:inherit;font-size:15px;font-weight:500;padding:13px 18px;border-radius:14px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;transition:all .25s ease}
+.node:hover{border-color:var(--water);transform:translateY(-2px)}
+.node[aria-pressed="true"]{background:var(--water);border-color:var(--water);color:#fff;box-shadow:0 8px 22px -8px var(--water)}
+.arrow{color:var(--muted);font-family:var(--mono);font-size:18px}
+.panel{min-height:96px;padding:22px;border-left:4px solid var(--ember);background:var(--surface);border-radius:0 14px 14px 0;transition:opacity .2s ease}
+.panel p{margin:0;max-width:72ch}
+.themes{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:32px}
+.themes h3{font-size:21px;margin-bottom:8px}
+.themes .card{transition:transform .2s ease,border-color .2s ease}
+.themes .card:hover{transform:translateY(-3px);border-color:var(--forest)}
+
+/* Paper */
+.paper{display:grid;grid-template-columns:1.25fr 1fr;gap:28px;align-items:start;margin-top:26px}
+.paper .title{font-size:clamp(26px,3.2vw,34px);margin:10px 0 12px}
+.paper .authors{color:var(--muted);margin:0 0 8px}
+.paper .journal{font-style:italic;color:var(--forest);margin:0}
+.btn-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.cite-box{font-family:var(--mono);font-size:12.5px;white-space:pre-wrap;background:var(--chip);border-radius:10px;padding:14px;margin:14px 0 0;overflow-x:auto}
+.status{color:var(--forest);font-size:14px;min-height:22px;margin-top:8px}
+.q{border-bottom:1px solid var(--line)}
+.q summary{cursor:pointer;padding:15px 0;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:12px}
+.q summary::-webkit-details-marker{display:none}
+.q summary::after{content:"+";font-family:var(--mono);color:var(--ember);font-size:18px;line-height:1}
+.q[open] summary::after{content:"-"}
+.q p{margin:0 0 15px;color:var(--muted)}
+
+/* Projects */
+.toolbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin:22px 0 4px}
+.projects{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:16px;margin-top:22px}
+.project{cursor:pointer;text-align:left;font:inherit;color:inherit;display:flex;flex-direction:column;gap:8px;transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
+.project:hover{transform:translateY(-3px);border-color:var(--water);box-shadow:0 14px 30px -18px var(--water)}
+.project h3{font-size:20px}
+.project p{margin:0;color:var(--muted);font-size:15px}
+.project .tags{display:flex;gap:6px;flex-wrap:wrap}
+.project .open{margin-top:auto;font-size:14px;color:var(--water);font-family:var(--mono)}
+.project[hidden]{display:none}
+dialog{border:1px solid var(--line);border-radius:18px;background:var(--surface);color:var(--ink);padding:0;max-width:min(620px,92vw);width:100%}
+dialog::backdrop{background:rgba(5,12,9,.55)}
+.dlg{padding:28px}
+.dlg h3{font-size:28px;margin:8px 0 12px}
+.dlg p{color:var(--muted)}
+.dlg .close{float:right}
+.dlg ul{padding-left:18px;color:var(--muted)}
+
+/* Timeline */
+.timeline{position:relative;margin-top:26px;padding-left:26px}
+.timeline::before{content:"";position:absolute;left:6px;top:0;bottom:0;width:2px;background:linear-gradient(var(--forest),var(--water),var(--ember));opacity:.7}
+.step{position:relative;margin:0 0 14px}
+.step::before{content:"";position:absolute;left:-26px;top:22px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--forest)}
+.step summary{cursor:pointer;list-style:none;padding:15px 18px;background:var(--surface);border:1px solid var(--line);border-radius:14px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;transition:border-color .2s ease}
+.step summary:hover{border-color:var(--water)}
+.step summary::-webkit-details-marker{display:none}
+.step summary strong{font-family:var(--display);font-size:19px;font-weight:600}
+.step[open] summary{border-color:var(--forest)}
+.step .body{padding:12px 18px 4px;color:var(--muted)}
+.step .body ul{margin:0 0 10px;padding-left:18px}
+.when{font-family:var(--mono);font-size:13px;color:var(--muted)}
+.tl-controls{display:flex;gap:8px}
+
+/* Chart */
+.chart-wrap{margin-top:26px;padding:22px}
+.chart{width:100%;height:auto;display:block}
+.chart text{fill:var(--muted);font-family:var(--mono);font-size:12px}
+.chart .bar{fill:var(--forest);transition:fill .2s ease}
+.chart .bar:hover,.chart .bar:focus{fill:var(--ember);outline:none}
+.chart .grid{stroke:var(--line)}
+.legend{display:flex;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:14px;margin-top:8px}
+
+/* Publications */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:24px 0 14px}
+.item{padding:18px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:110px 1fr;gap:18px}
+.item[hidden]{display:none}
+.item .t{font-weight:600}
+.item .s{color:var(--muted);font-size:15px}
+.item .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:6px}
+.year{font-family:var(--mono);font-size:13px;color:var(--forest);padding-top:2px}
+.empty{color:var(--muted);display:none;margin-top:14px}
+@media (max-width:640px){.item{grid-template-columns:1fr;gap:4px}}
+
+/* Skills */
+.skill-group{margin-top:28px}
+.skill-group h3{font-size:21px;margin-bottom:12px}
+.skill-group .chip{cursor:default}
+.skill-group .chip:hover{border-color:var(--line)}
+
+/* Two column */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:44px}
+ul.plain{list-style:none;padding:0;margin:14px 0 0}
+ul.plain li{padding:12px 0;border-bottom:1px solid var(--line);display:flex;gap:12px}
+.yr{font-family:var(--mono);font-size:13px;color:var(--ember);min-width:64px}
+
+/* References */
+.refs{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:26px}
+.ref h3{font-size:21px}
+.ref .role{color:var(--muted);font-size:15px;margin:4px 0 12px}
+.ref .mail{font-family:var(--mono);font-size:14px;word-break:break-all}
+.ref .btn-row{margin-top:12px}
+.advisor{margin-top:18px;color:var(--muted)}
+
+/* Contact */
+.contact{text-align:left}
+.contact .big{font-family:var(--display);font-size:clamp(30px,4.4vw,46px);margin:0 0 12px}
+
+.to-top{position:fixed;right:18px;bottom:18px;z-index:25;opacity:0;pointer-events:none;transition:opacity .25s ease}
+.to-top.show{opacity:1;pointer-events:auto}
+
+footer{padding:40px 0 70px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+
+/* Jump dialog */
+.jump{padding:22px;width:min(520px,92vw)}
+.jump ul{list-style:none;padding:0;margin:14px 0 0;max-height:50vh;overflow:auto}
+.jump li a{display:block;padding:11px 12px;border-radius:10px;color:var(--ink);text-decoration:none}
+.jump li a:hover,.jump li a:focus{background:var(--chip)}
+
+.map-wrap{position:relative;border-radius:18px;overflow:hidden;border:1px solid var(--line);aspect-ratio:712/430;background:#ffffff;margin-top:26px;box-shadow:0 24px 60px -34px rgba(0,0,0,.6)}
+.map-wrap canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.map-img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}
+.map-credit{position:absolute;right:10px;bottom:8px;z-index:3;font-family:var(--mono);font-size:10px;color:#4a5a54;background:rgba(255,255,255,.85);padding:2px 8px;border-radius:6px}
+.hot{position:absolute;transform:translate(-50%,-100%);display:flex;flex-direction:column;align-items:center;gap:6px;background:none;border:0;cursor:pointer;font:inherit;color:#fff;padding:0;z-index:2}
+.hot .dot{width:42px;height:42px;border-radius:50%;background:var(--ember);display:grid;place-items:center;border:3px solid #fff;box-shadow:0 8px 20px rgba(0,0,0,.4);transition:transform .2s ease}
+.hot svg{width:20px;height:20px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.hot .lab{font-family:var(--mono);font-size:12px;background:rgba(10,20,16,.82);padding:4px 10px;border-radius:999px;white-space:nowrap}
+.hot:hover .dot,.hot:focus-visible .dot{transform:scale(1.14)}
+.hot:focus-visible .dot{outline:3px solid #fff;outline-offset:3px}
+.map-note{margin-top:12px;color:var(--muted);font-size:14px}
+.map-card{margin-top:18px;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px 22px;display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.map-card h3{font-size:26px}
+.map-card p{margin:4px 0 0;color:var(--muted)}
+@keyframes hotbob{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.hot .dot{width:62px;height:62px;border:4px solid #fff;box-shadow:0 6px 0 -1px rgba(0,0,0,.22),0 14px 26px rgba(0,0,0,.35)}
+.hot svg{width:32px;height:32px;stroke-width:2.6}
+.hot .lab{font-size:14px;font-weight:600;padding:6px 14px;background:#fff;color:#17221e;box-shadow:0 4px 12px rgba(0,0,0,.25)}
+.hot:hover .dot,.hot:focus-visible .dot{animation:hotbob .7s ease-in-out infinite}
+.hot.active .dot{transform:scale(1.14)}
+.hot:nth-of-type(1) .dot{background:#4aa3d8}
+.hot:nth-of-type(2) .dot{background:#f2b632}
+.hot:nth-of-type(3) .dot{background:#8c6bd1}
+.hot:nth-of-type(4) .dot{background:#5aa469}
+.hot:nth-of-type(5) .dot{background:#e86f5b}
+.hot:nth-of-type(6) .dot{background:#2c8fa8}
+.hot:nth-of-type(7) .dot{background:#f29b32}
+.hot:nth-of-type(8) .dot{background:#7fbf5a}
+.hot:nth-of-type(9) .dot{background:#d4577a}
+@media (max-width:640px){.hot .dot{width:48px;height:48px}.hot svg{width:24px;height:24px}.hot .lab{font-size:12px}}
+@media (max-width:860px){
+  .about,.paper,.two{grid-template-columns:1fr}
+  section{padding:64px 0}
+  nav{display:none}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<div id="progress" aria-hidden="true"></div>
+
+<header class="top">
+  <div class="wrap">
+    <a class="mark" href="#top" aria-label="Back to top">TK</a>
+    <nav aria-label="Primary">
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#research">Research</a></li>
+        <li><a href="#paper">Paper</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#publications">Publications</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#references">References</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="tools">
+      <button class="pill" id="jumpBtn" type="button" aria-haspopup="dialog">Jump to <kbd>/</kbd></button>
+      <button class="pill" id="themeBtn" type="button" aria-label="Switch between light and dark theme">Dark mode</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+<div class="hero">
+  <canvas id="rain" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <p class="eyebrow">Ph.D. candidate · University of Virginia</p>
+    <h1>Tejendra Kandel</h1>
+    <p class="role">Water Resources Engineer, Eco-Hydrologist and Geospatial Analyst</p>
+    <p class="lede">I study how forests, climate and land use shape the water that mountain communities depend on, and I build the geospatial tools and models that turn that science into planning decisions.</p>
+    <div class="actions">
+      <a class="btn primary" href="#paper">Read the latest paper</a>
+      <a class="btn" href="#projects">Explore projects</a>
+      <a class="btn ghost" href="#contact">Get in touch</a>
+    </div>
+    <p class="meta">Expected Ph.D. completion: Fall 2027</p>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="stats" aria-label="Highlights">
+    <div class="card stat"><div class="n" data-count="7">7</div><div class="l">years of GIS and remote sensing work, since 2019</div></div>
+    <div class="card stat"><div class="n" data-count="1000" data-suffix="+">1,000+</div><div class="l">HPC model simulations validated</div></div>
+    <div class="card stat"><div class="n" data-count="3">3</div><div class="l">peer-reviewed publications, including Ecohydrology (2026)</div></div>
+    <div class="card stat"><div class="n" data-count="17">17</div><div class="l">conferences, workshops and training events</div></div>
+  </div>
+</div>
+
+<section id="about">
+  <div class="wrap about">
+    <div>
+      <p class="eyebrow">About</p>
+      <h2>Biography</h2>
+      <p>Tejendra Kandel is a Ph.D. candidate in Environmental Science at the University of Virginia, where he studies ecohydrological processes in mountain catchments of Nepal. His research examines how forest composition, community forest management, and climate variability influence evapotranspiration, groundwater recharge, spring persistence, and seasonal water security.</p>
+      <p>He combines process-based ecohydrological modeling, remote sensing, field observations, and indigenous knowledge to address water scarcity and flood risk in data-scarce, topographically complex regions. His work aims to produce decision-relevant indicators that support ecosystem-based forest management and local water planning.</p>
+      <p>Before his doctoral work, he earned a B.E. in Geomatics Engineering from Tribhuvan University, Nepal, and worked as a remote sensing and GIS analyst. He teaches GIS and hydrological modeling and is committed to mentoring students from underrepresented backgrounds. His broader goal is to advance climate science at the science-policy interface, in support of socially just and resilient adaptation for vulnerable mountain communities.</p>
+    </div>
+    <aside class="facts card" aria-label="Quick facts">
+      <dl>
+        <div><dt>Doctoral advisor</dt><dd>Prof. Lawrence Band, University of Virginia</dd></div>
+        <div><dt>Study region</dt><dd>Nepal's Middle Hills and Himalayan catchments</dd></div>
+        <div><dt>Core methods</dt><dd>RHESSys, HEC-RAS, HEC-HMS, remote sensing, machine learning</dd></div>
+        <div><dt>Current role</dt><dd>Young Professional, UNOOSA, Water-Related Challenges and Space-Based Solutions</dd></div>
+        <div><dt>Email</dt><dd><a href="mailto:hjh7hp@virginia.edu">hjh7hp@virginia.edu</a></dd></div>
+      </dl>
+    </aside>
+  </div>
+</section>
+
+<section id="map">
+  <div class="wrap">
+    <div class="map-wrap" role="region" aria-label="Illustrative watershed map with links to sections">
+      <img class="map-img" src="figs/nepal-map.jpg" alt="Satellite relief map of Nepal, with the Middle Hills and the high Himalaya to the north" loading="lazy">
+      <span class="map-credit">Map: add source credit here</span>
+      <button class="hot" type="button" data-go="research" style="left:46%;top:50%"><span class="dot"><svg viewBox="0 0 24 24"><path d="M12 3C12 3 6 10 6 14a6 6 0 0 0 12 0c0-4-6-11-6-11z"/></svg></span><span class="lab">Research</span></button>
+      <button class="hot" type="button" data-go="skills" style="left:17%;top:42%"><span class="dot"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg></span><span class="lab">Skills</span></button>
+      <button class="hot" type="button" data-go="paper" style="left:34%;top:56%"><span class="dot"><svg viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/></svg></span><span class="lab">Featured paper</span></button>
+      <button class="hot" type="button" data-go="projects" style="left:80%;top:62%"><span class="dot"><svg viewBox="0 0 24 24"><path d="M3 7h6l2 2h10v9H3z"/></svg></span><span class="lab">Projects</span></button>
+      <button class="hot" type="button" data-go="publications" style="left:58%;top:82%"><span class="dot"><svg viewBox="0 0 24 24"><path d="M4 5h7v14H4zM13 5h7v14h-7z"/></svg></span><span class="lab">Publications</span></button>
+      <button class="hot" type="button" data-go="experience" style="left:66%;top:44%"><span class="dot"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5h6v2"/></svg></span><span class="lab">Experience</span></button>
+      <button class="hot" type="button" data-go="honors" style="left:28%;top:22%"><span class="dot"><svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg></span><span class="lab">Awards</span></button>
+      <button class="hot" type="button" data-go="references" style="left:20%;top:72%"><span class="dot"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3 3-5 6-5s6 2 6 5"/><circle cx="17" cy="9" r="2.5"/></svg></span><span class="lab">References</span></button>
+      <button class="hot" type="button" data-go="contact" style="left:90%;top:74%"><span class="dot"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span><span class="lab">Contact</span></button>
+    </div>
+    <div class="map-card" id="mapInfo" aria-live="polite" hidden>
+      <div>
+        <h3 id="miTitle"></h3>
+        <p id="miText"></p>
+      </div>
+      <a class="btn primary" id="miGo" href="#top">Go to section</a>
+    </div>
+  </div>
+</section>
+
+<section id="research">
+  <div class="wrap">
+    <p class="eyebrow">Research</p>
+    <h2>How water moves through a forested catchment</h2>
+    <p class="lede">Select each step to see how it connects to the next. Use the arrow keys after focusing the row to move through them.</p>
+    <div class="flow" role="group" aria-label="Watershed processes">
+      <button class="node" type="button" data-step="0" aria-pressed="true">Climate variability</button>
+      <span class="arrow" aria-hidden="true">→</span>
+      <button class="node" type="button" data-step="1" aria-pressed="false">Forest canopy</button>
+      <span class="arrow" aria-hidden="true">→</span>
+      <button class="node" type="button" data-step="2" aria-pressed="false">Soil and recharge</button>
+      <span class="arrow" aria-hidden="true">→</span>
+      <button class="node" type="button" data-step="3" aria-pressed="false">Springs</button>
+      <span class="arrow" aria-hidden="true">→</span>
+      <button class="node" type="button" data-step="4" aria-pressed="false">Water security</button>
+    </div>
+    <div class="panel" id="stepText" aria-live="polite"></div>
+
+    <div class="themes">
+      <div class="card">
+        <h3>Ecohydrological modeling</h3>
+        <p class="lede">Process-based simulation with RHESSys, including source-code changes, sensitivity and uncertainty analysis, and validation on HPC systems.</p>
+      </div>
+      <div class="card">
+        <h3>Remote sensing</h3>
+        <p class="lede">Landsat, Sentinel, multispectral and SAR imagery for land cover, surface water, and drought assessment.</p>
+      </div>
+      <div class="card">
+        <h3>Water demand and infrastructure</h3>
+        <p class="lede">Geodatabases that trace data centers and power plants to the rivers they draw from, supporting water-use accounting.</p>
+      </div>
+      <div class="card">
+        <h3>Science for decisions</h3>
+        <p class="lede">Indicators, maps and dashboards that help planners, managers and non-specialist stakeholders act on the results.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="paper">
+  <div class="wrap">
+    <p class="eyebrow">Latest publication</p>
+    <h2>Featured paper</h2>
+    <div class="paper">
+      <div class="card">
+        <p class="journal">Ecohydrology · Special Issue · Open Access · First published 6 November 2026</p>
+        <h3 class="title">Forest composition controls on water security in Nepal's Middle Hills</h3>
+        <p class="authors">Tejendra Kandel, Ruoyu Zhang, Lawrence E. Band</p>
+        <div class="btn-row">
+          <a class="btn primary" href="https://doi.org/10.1002/eco.70292">Open paper (DOI)</a>
+          <button class="btn" type="button" id="copyApa">Copy citation</button>
+          <button class="btn" type="button" id="copyBib">Copy BibTeX</button>
+        </div>
+        <p class="status" id="copyStatus" role="status"></p>
+        <pre class="cite-box" id="citeBox">Kandel, T., Zhang, R., &amp; Band, L. E. (2026). Forest composition controls on water security in Nepal's Middle Hills. Ecohydrology. https://doi.org/10.1002/eco.70292</pre>
+      </div>
+      <div class="card">
+        <p class="eyebrow" style="margin-bottom:4px">Explore the study</p>
+        <details class="q" open>
+          <summary>Why forest composition matters</summary>
+          <p>Different tree communities return water to the atmosphere in different amounts, which changes how much reaches the soil, the aquifer and the springs that hill communities depend on.</p>
+        </details>
+        <details class="q">
+          <summary>Why it is a water security question</summary>
+          <p>Water security depends on whether supply holds through the dry season, not only on annual totals. The paper frames forest choices in those terms.</p>
+        </details>
+        <details class="q">
+          <summary>How climate and forest management interact</summary>
+          <p>Monsoon variability and community forest management act on the same catchment. Separating their effects helps local planners judge which lever matters most.</p>
+        </details>
+        <details class="q">
+          <summary>Where this work fits</summary>
+          <p>It builds on RHESSys modeling of Nepal's forested watersheds and connects to my ongoing work on land-use effects on water resources.</p>
+        </details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <p class="eyebrow">Projects</p>
+    <h2>Research, modeling and applied GIS</h2>
+    <div class="toolbar">
+      <p class="lede">Filter by type of work, then select a project for details.</p>
+      <div class="chips" role="group" aria-label="Filter projects">
+        <button class="chip" type="button" data-filter="all" aria-pressed="true">All</button>
+        <button class="chip" type="button" data-filter="modeling" aria-pressed="false">Modeling</button>
+        <button class="chip" type="button" data-filter="gis" aria-pressed="false">GIS and data</button>
+        <button class="chip" type="button" data-filter="remote" aria-pressed="false">Remote sensing</button>
+        <button class="chip" type="button" data-filter="hazard" aria-pressed="false">Hazards and risk</button>
+      </div>
+    </div>
+    <div class="projects" id="projectGrid">
+      <button class="card project" type="button" data-cat="gis modeling" data-title="Data center and power plant water demand" data-tags="Current, ArcGIS, NHD" data-body="An ArcGIS geodatabase of water demand and consumption for data centers and power plants. A nearest-neighbor spatial search traces each facility to its specific withdrawal river, supporting Scope 1 and Scope 2 water-use accounting.|Built on the NHD flowline network.|Designed to link facility-level demand to the water sources that supply it.">
+        <div class="tags"><span class="tag">Current</span><span class="tag">ArcGIS</span><span class="tag">NHD</span></div>
+        <h3>Data center and power plant water demand</h3>
+        <p>An ArcGIS geodatabase that traces each facility to its withdrawal river for Scope 1 and 2 water-use accounting.</p>
+        <span class="open">Open details →</span>
+      </button>
+      <button class="card project" type="button" data-cat="modeling" data-title="RHESSys model development and debugging" data-tags="RHESSys, C/C++" data-body="Modifying and debugging the C/C++ source code of the RHESSys hydrologic model.|Reproducing issues and testing updated process representations before changes are merged.|Working closely with the research group to keep changes reliable.">
+        <div class="tags"><span class="tag">RHESSys</span><span class="tag">C/C++</span></div>
+        <h3>RHESSys model development and debugging</h3>
+        <p>Reproducing issues and testing process changes in the C/C++ source before they are merged.</p>
+        <span class="open">Open details →</span>
+      </button>
+      <button class="card project" type="button" data-cat="modeling" data-title="1,000+ HPC simulation validation" data-tags="HPC, Sensitivity" data-body="Running and validating large HPC ensembles of model simulations.|Applying sensitivity and uncertainty analysis to check model behavior.|Checking results before sharing them with collaborators.">
+        <div class="tags"><span class="tag">HPC</span><span class="tag">Sensitivity</span></div>
+        <h3>1,000+ HPC simulation validation</h3>
+        <p>Large ensemble runs with sensitivity and uncertainty analysis, checked before any results are shared.</p>
+        <span class="open">Open details →</span>
+      </button>
+      <button class="card project" type="button" data-cat="gis modeling" data-title="Reproducible research software" data-tags="Docker, Singularity" data-body="Containerized research software with Docker and Singularity.|Verified to run consistently across macOS, Linux and HPC platforms.|Keeps results reproducible for collaborators and reviewers.">
+        <div class="tags"><span class="tag">Docker</span><span class="tag">Singularity</span></div>
+        <h3>Reproducible research software</h3>
+        <p>Containers that run the same way on laptops, Linux servers and HPC clusters.</p>
+        <span class="open">Open details →</span>
+      </button>
+      <button class="card project" type="button" data-cat="modeling remote hazard" data-title="Forest and water security in the Middle Hills" data-tags="Nepal, Forests" data-body="Ecohydrological modeling of how forest composition and climate shape streamflow, groundwater recharge and spring resilience.|Published in Ecohydrology in 2026.|Framed around decision-relevant indicators for local water planning.">
+        <div class="tags"><span class="tag">Nepal</span><span class="tag">Forests</span></div>
+        <h3>Forest and water security in the Middle Hills</h3>
+        <p>How forest composition and climate shape streamflow, groundwater recharge and spring resilience.</p>
+        <span class="open">Open details →</span>
+      </button>
+      <button class="card project" type="button" data-cat="remote" data-title="Satellite data for water resource monitoring" data-tags="Remote sensing, UNOOSA" data-body="Applying satellite-derived data to monitor water resources.|Presenting findings to government and NGO stakeholders in plain language.|Part of the UNOOSA Water-Related Challenges programme, from 2025.">
+        <div class="tags"><span class="tag">Remote sensing</span><span class="tag">UNOOSA</span></div>
+        <h3>Satellite data for water resource monitoring</h3>
+        <p>Turning satellite-derived data into briefings for government and NGO stakeholders.</p>
+        <span class="open">Open details →</span>
+      </button>
+      <button class="card project" type="button" data-cat="hazard remote" data-title="Landslide susceptibility, Baglung District" data-tags="Machine learning, Hazards" data-body="Mapping landslide susceptibility with a machine learning approach.|Case study in Baglung District, Nepal.|Published in the Nepalese Journal of Geoinformatics (2022).">
+        <div class="tags"><span class="tag">Machine learning</span><span class="tag">Hazards</span></div>
+        <h3>Landslide susceptibility, Baglung District</h3>
+        <p>A machine learning approach to mapping where landslides are most likely.</p>
+        <span class="open">Open details →</span>
+      </button>
+      <button class="card project" type="button" data-cat="hazard remote" data-title="Agricultural drought vulnerability, Gaindakot" data-tags="Drought, Landsat, Sentinel" data-body="Assessed agricultural drought with remote sensing, machine learning and GIS.|Fully funded by Gaindakot Municipality.|Carried out between 2019 and 2020.">
+        <div class="tags"><span class="tag">Drought</span><span class="tag">Landsat, Sentinel</span></div>
+        <h3>Agricultural drought vulnerability, Gaindakot</h3>
+        <p>Remote sensing, machine learning and GIS for a fully funded municipal assessment.</p>
+        <span class="open">Open details →</span>
+      </button>
+      <button class="card project" type="button" data-cat="remote gis" data-title="Agricultural land pooling, Gandaki Province" data-tags="Drone, DGPS" data-body="Assessed agricultural land pooling using GNSS technologies and GIS software.|Used drone and DGPS instruments for accurate mapping and analysis.|Carried out in 2021.">
+        <div class="tags"><span class="tag">Drone</span><span class="tag">DGPS</span></div>
+        <h3>Agricultural land pooling, Gandaki Province</h3>
+        <p>Drone and DGPS mapping of land pooling, with GIS analysis.</p>
+        <span class="open">Open details →</span>
+      </button>
+      <button class="card project" type="button" data-cat="remote hazard" data-title="Surface water quality from satellite signatures" data-tags="Water quality, ML" data-body="A prototype model that links satellite multispectral signatures to water quality parameters.|Supported by GIS analysis and field verification.|Published in the Technical Journal (2019).">
+        <div class="tags"><span class="tag">Water quality</span><span class="tag">ML</span></div>
+        <h3>Surface water quality from satellite signatures</h3>
+        <p>Linking multispectral signatures to water quality, with field verification.</p>
+        <span class="open">Open details →</span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <p class="eyebrow">Experience</p>
+    <h2>Work and training timeline</h2>
+    <div class="tl-controls">
+      <button class="pill" type="button" id="expandAll">Expand all</button>
+      <button class="pill" type="button" id="collapseAll">Collapse all</button>
+    </div>
+    <div class="timeline" id="timeline">
+      <details class="step" open>
+        <summary><strong>Young Professional, UNOOSA</strong><span class="when">May 2025 to present</span></summary>
+        <div class="body"><p>Water-Related Challenges and Space-Based Solutions, Vienna, Austria.</p><ul><li>Apply satellite-derived data to monitor water resources.</li><li>Present findings to government and NGO stakeholders in plain language.</li></ul></div>
+      </details>
+      <details class="step">
+        <summary><strong>Ph.D. Research Assistant, Larry Band Research Group</strong><span class="when">Fall 2022 to present</span></summary>
+        <div class="body"><p>University of Virginia, Charlottesville.</p><ul><li>Designing a geodatabase of data center and power plant water demand.</li><li>Modifying and debugging the C/C++ RHESSys hydrologic model.</li><li>Running and validating 1,000+ HPC simulations.</li><li>Containerizing research software with Docker and Singularity.</li><li>Managing spatial databases and presenting results through dashboards.</li></ul></div>
+      </details>
+      <details class="step">
+        <summary><strong>Dynamic Integrated Socio-Environmental Systems (DISES) project</strong><span class="when">Fall 2022 to present</span></summary>
+        <div class="body"><p>NSF-funded project, USA.</p></div>
+      </details>
+      <details class="step">
+        <summary><strong>Teaching Assistant, Water Resource Engineering and GIS</strong><span class="when">Fall 2022 to Spring 2025</span></summary>
+        <div class="body"><p>University of Virginia, Charlottesville.</p><ul><li>GIS Methods (Fall 2022).</li><li>Water Resource Engineering (Spring 2023, 2024, 2025).</li><li>GIS: Watershed Resilience (Fall 2023).</li><li>Led GIS and hydrological-modeling labs and helped students troubleshoot Python workflows and model errors.</li></ul></div>
+      </details>
+      <details class="step">
+        <summary><strong>Instructor, Gamvir Samudra Setu School</strong><span class="when">2020 to 2022</span></summary>
+        <div class="body"><p>Lalitpur Metropolitan City, under CTEVT, Government of Nepal. Recognized as an honored instructor in 2021.</p></div>
+      </details>
+      <details class="step">
+        <summary><strong>Surveyor, then GIS, Remote Sensing and Drone Image Analyst, IT Maps and Consultant</strong><span class="when">2019 to 2022</span></summary>
+        <div class="body"><ul><li>Assessed agricultural drought in Gaindakot Municipality with Landsat, Sentinel, machine learning and GIS.</li><li>Mapped land pooling in Gandaki Province using drone photogrammetry and DGPS.</li><li>Built machine learning models linking satellite data to surface water quality.</li></ul></div>
+      </details>
+      <details class="step">
+        <summary><strong>GIS Analyst, Raj Devi Engineering Consultancy</strong><span class="when">2019 to 2020</span></summary>
+        <div class="body"><p>Kathmandu, Nepal.</p></div>
+      </details>
+      <details class="step">
+        <summary><strong>Education</strong><span class="when">2019 to present</span></summary>
+        <div class="body"><ul><li>Ph.D. in Environmental Science, University of Virginia (expected Fall 2027).</li><li>B.E. in Geomatics Engineering, Institute of Engineering, Tribhuvan University, Kathmandu, Nepal (2019).</li></ul></div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section id="publications">
+  <div class="wrap">
+    <p class="eyebrow">Publications and presentations</p>
+    <h2>Output by year</h2>
+    <p class="lede">Hover or focus a bar to see the count. Every bar links to the list below.</p>
+    <div class="card chart-wrap">
+      <svg class="chart" id="yearChart" viewBox="0 0 720 260" role="img" aria-label="Bar chart of publications and presentations by year"></svg>
+      <div class="legend"><span>Bars count publications and conference items by year, 2019 to 2026.</span></div>
+    </div>
+
+    <h2 style="margin-top:56px">Publications and conferences</h2>
+    <div class="tabs" role="group" aria-label="Filter by type">
+      <button class="chip" type="button" data-kind="all" aria-pressed="true">All</button>
+      <button class="chip" type="button" data-kind="pub" aria-pressed="false">Publications</button>
+      <button class="chip" type="button" data-kind="conf" aria-pressed="false">Conferences</button>
+    </div>
+    <input class="search" id="pubSearch" type="search" placeholder="Search titles, venues or years" aria-label="Search publications and conferences">
+
+    <div id="pubList" style="margin-top:14px">
+      <div class="item" data-kind="pub" data-year="2026" data-text="forest composition controls water security nepal middle hills ecohydrology 2026"><div class="year">2026</div><div><div class="t">Forest composition controls on water security in Nepal's Middle Hills</div><div class="s">Kandel, T., Zhang, R., &amp; Band, L. E. Ecohydrology. Published online November 2026.</div><div class="row"><span class="tag">Published</span><a href="https://doi.org/10.1002/eco.70292">DOI 10.1002/eco.70292</a></div></div></div>
+      <div class="item" data-kind="pub" data-year="2022" data-text="landslide susceptibility mapping baglung machine learning 2022"><div class="year">2022</div><div><div class="t">Landslide susceptibility mapping using machine learning approach: a case study of Baglung District, Nepal</div><div class="s">Chalise, A., Sinjali, B., Kandel, T., Parajuli, J., &amp; Shrestha, S. Nepalese Journal of Geoinformatics, 21(1), 31-41.</div><div class="row"><a href="https://doi.org/10.3126/njg.v21i1.50880">DOI 10.3126/njg.v21i1.50880</a></div></div></div>
+      <div class="item" data-kind="pub" data-year="2019" data-text="surface water quality remote sensing gis artificial intelligence technical journal 2019"><div class="year">2019</div><div><div class="t">Surface water quality assessment using remote sensing, GIS, and artificial intelligence</div><div class="s">KC, A., Chalise, A., Parajuli, D., Dhital, N., Shrestha, S., &amp; Kandel, T. Technical Journal, 1(1), 113-122.</div><div class="row"><a href="https://doi.org/10.3126/tj.v1i1.27709">DOI 10.3126/tj.v1i1.27709</a></div></div></div>
+
+      <div class="item" data-kind="conf" data-year="2026" data-text="agu 2026 san francisco forest recovery climate change mid-hills streamflow"><div class="year">2026</div><div><div class="t">AGU Annual Meeting, San Francisco, CA (presentation)</div><div class="s">How is the interaction of forest recovery and climate change drying out the Mid-Hills? Disentangling climate and community forestry effects on streamflow in Nepal</div></div></div>
+      <div class="item" data-kind="conf" data-year="2026" data-text="graduate climate conference seattle data center water use northern virginia 2026"><div class="year">2026</div><div><div class="t">Graduate Climate Conference, Seattle, WA (presentation)</div><div class="s">Data center water use and demand in Northern Virginia</div></div></div>
+      <div class="item" data-kind="conf" data-year="2025" data-text="agu 2025 poster forest-water trade-offs nepal middle hills groundwater recharge spring"><div class="year">Dec 2025</div><div><div class="t">AGU Annual Meeting, USA (poster)</div><div class="s">Disentangling Forest-Water Trade-offs in Nepal's Middle Hills: Ecohydrological Modeling of Groundwater Recharge and Spring Resilience Under Land-Use Transitions</div></div></div>
+      <div class="item" data-kind="conf" data-year="2025" data-text="gordon research conference catchment science 2025 synthesis complexity"><div class="year">Jun 2025</div><div><div class="t">Gordon Research Conference, USA (presenter)</div><div class="s">Creating Synthesis out of Complexity in Catchment Science</div></div></div>
+      <div class="item" data-kind="conf" data-year="2025" data-text="unoosa stakeholders meeting vienna 2025 mountainous nepal oral"><div class="year">May 2025</div><div><div class="t">5th Stakeholders Meeting, UNOOSA, Vienna, Austria (oral)</div><div class="s">Water-related Challenges in Mountainous Region, Nepal</div></div></div>
+      <div class="item" data-kind="conf" data-year="2024" data-text="agu24 washington 2024 saradha khola rhessys oral"><div class="year">Dec 2024</div><div><div class="t">AGU24, Washington, D.C., USA (oral)</div><div class="s">Ecohydrological Impacts of Forest Management in the Saradha Khola Watershed, Western Nepal: Insights from RHESSys Modeling</div></div></div>
+      <div class="item" data-kind="conf" data-year="2024" data-text="united nations spain workshop gnss urban sustainability malaga 2024"><div class="year">Nov 2024</div><div><div class="t">UN/Spain Workshop on GNSS and Space Technologies, Malaga, Spain (participant)</div><div class="s">European Space Agency and the City of Malaga, on urban sustainability challenges.</div></div></div>
+      <div class="item" data-kind="conf" data-year="2024" data-text="watersciconn 2024 sundarijal rhessys broadleaf conifer minnesota"><div class="year">Jun 2024</div><div><div class="t">WaterSciCon24, Saint Paul, MN, USA (oral)</div><div class="s">Comparative Hydrological Dynamics and Water Security in Sundarijal Watershed: A RHESSys Modeling Approach for Broadleaf and Conifer Forests</div></div></div>
+      <div class="item" data-kind="conf" data-year="2024" data-text="un conference space technology water management costa rica 2024 sundarijal"><div class="year">May 2024</div><div><div class="t">6th UN Conference on Space Technology for Water Management, San Jose, Costa Rica (oral)</div><div class="s">Comparative Hydrological Dynamics and Water Security in Sundarijal Watershed: A RHESSys Modeling Approach for Broadleaf and Conifer Forests</div></div></div>
+      <div class="item" data-kind="conf" data-year="2024" data-text="rhessys conference higher himalayan region nepal 2024"><div class="year">May 2024</div><div><div class="t">RHESSys Conference (oral)</div><div class="s">How RHESSys Model is Setup in the Higher Himalayan Region of Nepal and Compared Hydrological Dynamics</div></div></div>
+      <div class="item" data-kind="conf" data-year="2021" data-text="wuhan night light geoinformatics summer school 2021"><div class="year">Aug 2021</div><div><div class="t">Geoinformatics Summer School on Night Light Remote Sensing, Wuhan University, China (participant)</div></div></div>
+      <div class="item" data-kind="conf" data-year="2020" data-text="sdg 13 climate action united nations european space agency 2020"><div class="year">Sep 2020</div><div><div class="t">Space Application for SDG 13: Climate Action, United Nations and European Space Agency (participant)</div></div></div>
+      <div class="item" data-kind="conf" data-year="2019" data-text="isprs capacity building geospatial land management 2019"><div class="year">Dec 2019</div><div><div class="t">International Workshop on Capacity Building and Education Outreach in Advanced Geospatial Technologies and Land Management, ISPRS (participant)</div></div></div>
+      <div class="item" data-kind="conf" data-year="2019" data-text="air pollution mountain changing world kathmandu 2019 poster"><div class="year">Oct 2019</div><div><div class="t">Mountain in the Changing World International Conference, Kathmandu (poster)</div><div class="s">Air Pollution Quality Assessment in Nepal by Using GIS and Remote Sensing</div></div></div>
+      <div class="item" data-kind="conf" data-year="2019" data-text="icimod sar gee training 2019"><div class="year">Aug 2019</div><div><div class="t">SAR and GEE Training, ICIMOD (participant)</div></div></div>
+      <div class="item" data-kind="conf" data-year="2019" data-text="dopper changemaker challenge 2019 water quality oral"><div class="year">Jul 2019</div><div><div class="t">Dopper Changemaker Challenge (oral)</div><div class="s">Water Quality Assessment Using Geospatial Technologies</div></div></div>
+      <div class="item" data-kind="conf" data-year="2019" data-text="icimod pm2.5 satellite images poster 2019"><div class="year">Jun 2019</div><div><div class="t">ICIMOD (poster)</div><div class="s">Mapping of PM2.5 Using Satellite Images</div></div></div>
+    </div>
+    <p class="empty" id="pubEmpty">No matches. Try a different word or clear the search.</p>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <p class="eyebrow">Skills</p>
+    <h2>Tools and methods</h2>
+    <input class="search" id="skillSearch" type="search" placeholder="Filter skills, for example RHESSys or Docker" aria-label="Filter skills" style="margin-top:14px">
+    <p class="empty" id="skillEmpty" style="margin-top:14px">No skill matches that filter.</p>
+    <div class="skill-group">
+      <h3>Hydrologic modeling</h3>
+      <div class="chips"><span class="chip">RHESSys (source modification)</span><span class="chip">HEC-RAS</span><span class="chip">HEC-HMS</span><span class="chip">PC SWMM</span><span class="chip">SWAT</span><span class="chip">i-Tree Hydro</span><span class="chip">HydroCAD</span></div>
+    </div>
+    <div class="skill-group">
+      <h3>GIS and remote sensing</h3>
+      <div class="chips"><span class="chip">ArcGIS Pro</span><span class="chip">ArcMap</span><span class="chip">ArcGIS Arcade</span><span class="chip">Feature Manipulation Engine (FME)</span><span class="chip">QGIS</span><span class="chip">GRASS GIS</span><span class="chip">ENVI</span><span class="chip">PIX4D</span><span class="chip">ERDAS Imagine</span><span class="chip">JOSM and OpenStreetMap</span><span class="chip">Google Earth Engine</span><span class="chip">Multispectral and SAR analysis</span></div>
+    </div>
+    <div class="skill-group">
+      <h3>Field survey</h3>
+      <div class="chips"><span class="chip">Total station</span><span class="chip">Handheld GPS</span><span class="chip">DGPS</span><span class="chip">Drone (UAV) mapping</span></div>
+    </div>
+    <div class="skill-group">
+      <h3>Programming and data</h3>
+      <div class="chips"><span class="chip">Python (PyTorch, NumPy, Pandas, Rasterio, GeoPandas, Scikit-learn, TensorFlow, OpenCV)</span><span class="chip">C/C++</span><span class="chip">R</span><span class="chip">JavaScript</span><span class="chip">REST APIs</span><span class="chip">Spatial database management</span><span class="chip">Geospatial QA/QC</span><span class="chip">NetCDF</span><span class="chip">GeoTIFF</span><span class="chip">Shapefile</span><span class="chip">GeoJSON</span><span class="chip">KML</span></div>
+    </div>
+    <div class="skill-group">
+      <h3>Statistics and uncertainty</h3>
+      <div class="chips"><span class="chip">Sensitivity and uncertainty analysis</span><span class="chip">PCA</span><span class="chip">Morris method</span><span class="chip">Time-series analysis</span><span class="chip">Statistical modeling</span></div>
+    </div>
+    <div class="skill-group">
+      <h3>HPC, cloud and deployment</h3>
+      <div class="chips"><span class="chip">Linux</span><span class="chip">SLURM (UVA Rivanna HPC)</span><span class="chip">Bash</span><span class="chip">Docker</span><span class="chip">Singularity</span><span class="chip">Git and GitHub</span><span class="chip">AWS</span><span class="chip">GCP</span><span class="chip">Azure</span></div>
+    </div>
+    <div class="skill-group">
+      <h3>Communication and service</h3>
+      <div class="chips"><span class="chip">Dashboards for non-specialist audiences</span><span class="chip">Teaching GIS and hydrological modeling</span><span class="chip">Mentoring students</span><span class="chip">Community outreach and workshop organization</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="honors">
+  <div class="wrap two">
+    <div>
+      <p class="eyebrow">Recognition</p>
+      <h2>Awards and honors</h2>
+      <ul class="plain">
+        <li><span class="yr">2026</span> Graduate Public Fellow, University of Virginia</li>
+        <li><span class="yr">2026/27</span> Departmental Fellowship, University of Virginia</li>
+        <li><span class="yr">2025</span> UNOOSA Grant, Water-Related Challenges</li>
+        <li><span class="yr">2024</span> Travel Grant, Water Science Conference, Minnesota</li>
+        <li><span class="yr">2022</span> Dynamics of Integrated Socio-Environmental Systems (DISES) Scholar, NSF</li>
+        <li><span class="yr">2021</span> Honored Instructor, TITI-CTEVT, Government of Nepal</li>
+        <li><span class="yr">2019</span> Finalist and Research Grant Winner, Dopper Changemaker Challenge, Netherlands</li>
+        <li><span class="yr">2019</span> Fellowship, Institute of Engineering, Tribhuvan University</li>
+      </ul>
+    </div>
+    <div>
+      <p class="eyebrow">Service</p>
+      <h2>Memberships</h2>
+      <ul class="plain">
+        <li><span class="yr">2025</span> Young Professional, UNOOSA (to present)</li>
+        <li><span class="yr">2021</span> Member, ISPRS Student Consortium (to present)</li>
+        <li><span class="yr">2020</span> Member, MVA Lunar Commerce and Economics Working Group 7 (to 2021)</li>
+        <li><span class="yr">2018</span> Member, Geomatics Engineering Students' Association of Nepal (to 2019)</li>
+        <li><span class="yr">2017</span> Vice-President, Nepal Student Union (to 2018)</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="references">
+  <div class="wrap">
+    <p class="eyebrow">References</p>
+    <h2>Professional references</h2>
+    <p class="lede">Please contact my references by email. Each card can be copied with one click.</p>
+    <div class="refs">
+      <article class="card ref">
+        <h3>Prof. Howard E. Epstein</h3>
+        <p class="role">University of Virginia, Charlottesville, VA</p>
+        <p class="mail">hee2b@virginia.edu</p>
+        <div class="btn-row"><button class="btn" type="button" data-copy="hee2b@virginia.edu">Copy email</button></div>
+      </article>
+      <article class="card ref">
+        <h3>Prof. Xi Yang</h3>
+        <p class="role">University of Virginia, Charlottesville, VA</p>
+        <p class="mail">xiyang@virginia.edu</p>
+        <div class="btn-row"><button class="btn" type="button" data-copy="xiyang@virginia.edu">Copy email</button></div>
+      </article>
+      <article class="card ref">
+        <h3>Prof. Jonathan L. Goodall</h3>
+        <p class="role">University of Virginia, Charlottesville, VA</p>
+        <p class="mail">jlg7h@virginia.edu</p>
+        <div class="btn-row"><button class="btn" type="button" data-copy="jlg7h@virginia.edu">Copy email</button></div>
+      </article>
+    </div>
+    <p class="advisor">Main advisor: Prof. Lawrence Band, University of Virginia.</p>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap contact">
+    <p class="eyebrow">Contact</p>
+    <p class="big">Let's talk about water, forests and data.</p>
+    <p class="lede">Open to collaborations, research questions and conversations about water planning in mountain regions.</p>
+    <div class="chips" style="margin-top:22px">
+      <a class="btn primary" href="mailto:hjh7hp@virginia.edu">hjh7hp@virginia.edu</a>
+      <a class="btn" href="mailto:tejendra160@gmail.com">tejendra160@gmail.com</a>
+      <a class="btn" href="https://www.linkedin.com/in/tejendra-kandel-920486185/">LinkedIn</a>
+      <a class="btn" href="https://github.com/tejendra160">GitHub</a>
+      <a class="btn" href="https://www.space4water.org/person/kandel">UNOOSA profile</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">Tejendra Kandel · Ecohydrology and geospatial research · University of Virginia</div>
+</footer>
+
+<button class="btn to-top" id="toTop" type="button" aria-label="Back to top">↑ Top</button>
+
+<dialog id="projectDialog" aria-labelledby="pdTitle">
+  <div class="dlg">
+    <button class="btn close" type="button" data-close>Close</button>
+    <p class="eyebrow" id="pdTags"></p>
+    <h3 id="pdTitle"></h3>
+    <ul id="pdBody"></ul>
+  </div>
+</dialog>
+
+<dialog id="jumpDialog" class="jump" aria-labelledby="jumpTitle">
+  <p class="eyebrow" id="jumpTitle">Jump to a section</p>
+  <input class="search" id="jumpInput" type="search" placeholder="Type a section name" aria-label="Type a section name" style="width:100%">
+  <ul id="jumpList">
+    <li><a href="#about">About</a></li>
+    <li><a href="#research">Research</a></li>
+    <li><a href="#paper">Featured paper</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#publications">Publications and conferences</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#references">References</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</dialog>
+
+<script>
+(function(){
+  var root = document.documentElement;
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* Theme */
+  var themeBtn = document.getElementById('themeBtn');
+  function isDark(){ return (root.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')) === 'dark'; }
+  function paintTheme(){ themeBtn.textContent = isDark() ? 'Light mode' : 'Dark mode'; }
+  themeBtn.addEventListener('click', function(){ root.dataset.theme = isDark() ? 'light' : 'dark'; paintTheme(); });
+  paintTheme();
+
+  /* Reading progress and back-to-top */
+  var bar = document.getElementById('progress'), toTop = document.getElementById('toTop');
+  function onScroll(){
+    var h = document.documentElement.scrollHeight - innerHeight;
+    bar.style.width = (h > 0 ? (scrollY / h) * 100 : 0) + '%';
+    toTop.classList.toggle('show', scrollY > 600);
+  }
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+  toTop.addEventListener('click', function(){ scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); });
+
+  /* Rain animation in the hero */
+  var canvas = document.getElementById('rain'), ctx = canvas.getContext('2d');
+  var W = 0, H = 0, drops = [], dpr = Math.min(devicePixelRatio || 1, 2);
+  function css(name){ return getComputedStyle(root).getPropertyValue(name).trim() || '#888'; }
+  function resize(){
+    var r = canvas.getBoundingClientRect();
+    W = r.width; H = r.height;
+    canvas.width = W * dpr; canvas.height = H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    var n = Math.min(160, Math.floor(W / 9));
+    drops = [];
+    for (var i = 0; i < n; i++) drops.push(spawn(true));
+  }
+  function riverY(x){ return H * 0.86 + Math.sin(x / W * Math.PI * 2.2) * 10; }
+  function spawn(initial){
+    return { x: Math.random() * W, y: initial ? Math.random() * H : -10, v: 4 + Math.random() * 5, l: 10 + Math.random() * 12 };
+  }
+  function frame(){
+    ctx.clearRect(0, 0, W, H);
+    var peaks = [[0,.62],[.12,.36],[.22,.5],[.34,.2],[.46,.48],[.56,.28],[.7,.56],[.82,.16],[.92,.42],[1,.3]];
+    ctx.globalAlpha = .16; ctx.fillStyle = css('--forest'); ctx.beginPath(); ctx.moveTo(0, H);
+    for (var k = 0; k < peaks.length; k++) ctx.lineTo(peaks[k][0] * W, H * peaks[k][1]);
+    ctx.lineTo(W, H); ctx.closePath(); ctx.fill();
+    ctx.globalAlpha = .5; ctx.fillStyle = css('--ember'); ctx.beginPath(); ctx.arc(W * .86, H * .2, Math.max(16, W * .03), 0, Math.PI * 2); ctx.fill();
+    ctx.lineWidth = 1.2;
+    ctx.strokeStyle = css('--water');
+    ctx.globalAlpha = 0.55;
+    for (var i = 0; i < drops.length; i++) {
+      var d = drops[i];
+      ctx.beginPath();
+      ctx.moveTo(d.x, d.y);
+      ctx.lineTo(d.x - d.l * 0.25, d.y - d.l);
+      ctx.stroke();
+      d.y += d.v; d.x -= d.v * 0.25;
+      if (d.y > riverY(d.x) || d.x < -20) { Object.assign(d, spawn(false)); d.x = Math.random() * W; }
+    }
+    ctx.globalAlpha = 0.35;
+    ctx.fillStyle = css('--water');
+    ctx.beginPath();
+    ctx.moveTo(0, H);
+    for (var x = 0; x <= W; x += 6) ctx.lineTo(x, riverY(x));
+    ctx.lineTo(W, H); ctx.closePath(); ctx.fill();
+    ctx.globalAlpha = 1;
+    if (!reduce) requestAnimationFrame(frame);
+  }
+  resize();
+  frame();
+  addEventListener('resize', resize);
+
+  /* Count-up statistics */
+  var counters = document.querySelectorAll('[data-count]');
+  if (!reduce && 'IntersectionObserver' in window) {
+    var cio = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (!e.isIntersecting) return;
+        var el = e.target, end = +el.dataset.count, suffix = el.dataset.suffix || '', t0 = null, dur = 1100;
+        function step(ts){
+          if (!t0) t0 = ts;
+          var p = Math.min((ts - t0) / dur, 1), v = Math.round(end * (1 - Math.pow(1 - p, 3)));
+          el.textContent = v.toLocaleString('en-US') + suffix;
+          if (p < 1) requestAnimationFrame(step);
+        }
+        requestAnimationFrame(step);
+        cio.unobserve(el);
+      });
+    }, { threshold: 0.6 });
+    counters.forEach(function(c){ cio.observe(c); });
+  }
+
+  /* Clickable map icons with an info card */
+  var mapInfo = {
+    research: ["Research", "Ecohydrological modeling, remote sensing and water demand mapping."],
+    skills: ["Skills", "RHESSys and HEC-RAS to ArcGIS, Python and Docker."],
+    paper: ["Featured paper", "Forest composition controls on water security, Ecohydrology, 2026."],
+    projects: ["Projects", "Modeling, GIS, remote sensing and hazard projects, with details."],
+    publications: ["Publications", "Papers and conference presentations, 2019 to 2026."],
+    experience: ["Experience", "From the University of Virginia to UNOOSA and fieldwork in Nepal."],
+    honors: ["Awards", "Fellowships, grants and honors, 2019 to 2026."],
+    references: ["References", "Three academic references, with copy-email buttons."],
+    contact: ["Contact", "Email, LinkedIn, GitHub and the UNOOSA profile."]
+  };
+  var hotBtns = document.querySelectorAll('[data-go]'), miCard = document.getElementById('mapInfo');
+  hotBtns.forEach(function(b){
+    b.addEventListener('click', function(){
+      var key = b.dataset.go, target = document.getElementById(key);
+      hotBtns.forEach(function(x){ x.classList.toggle('active', x === b); });
+      if (mapInfo[key]) {
+        document.getElementById('miTitle').textContent = mapInfo[key][0];
+        document.getElementById('miText').textContent = mapInfo[key][1];
+        document.getElementById('miGo').setAttribute('href', '#' + key);
+        miCard.hidden = false;
+      }
+      if (target) target.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+    });
+  });
+
+  /* Illustrative watershed terrain: value-noise elevation, D8 flow accumulation, hillshade and contours */
+  (function(){
+    var cv = document.getElementById('terrain');
+    if (!cv) return;
+    var W = 240, H = 135, seed = 7;
+    function rnd(){ seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
+    var G = 64, lat = [];
+    for (var i = 0; i < G * G; i++) lat.push(rnd());
+    function L(a, b){ return lat[(((b % G) + G) % G) * G + (((a % G) + G) % G)]; }
+    function vn(x, y){
+      var xi = Math.floor(x), yi = Math.floor(y), xf = x - xi, yf = y - yi;
+      var sx = xf * xf * (3 - 2 * xf), sy = yf * yf * (3 - 2 * yf);
+      var a = L(xi, yi), b = L(xi + 1, yi), c = L(xi, yi + 1), d = L(xi + 1, yi + 1);
+      return a + (b - a) * sx + (c - a) * sy + (a - b - c + d) * sx * sy;
+    }
+    function fbm(x, y){
+      var s = 0, amp = 0.5, f = 1;
+      for (var o = 0; o < 5; o++) { s += amp * vn(x * f, y * f); f *= 2; amp *= 0.5; }
+      return s;
+    }
+    var h = new Float32Array(W * H), mn = 1e9, mx = -1e9;
+    for (var y = 0; y < H; y++) for (var x = 0; x < W; x++) {
+      var nx = x / W, ny = y / H;
+      var v = fbm(nx * 5, ny * 5) + 0.5 * Math.max(0, (1 - ny) * 0.9 + nx * 0.5 - 0.35);
+      var dx = nx - (0.8 - 0.5 * ny);
+      v -= 0.18 * Math.exp(-dx * dx * 18);
+      h[y * W + x] = v;
+      if (v < mn) mn = v; if (v > mx) mx = v;
+    }
+    for (i = 0; i < W * H; i++) h[i] = (h[i] - mn) / (mx - mn);
+
+    var order = [];
+    for (i = 0; i < W * H; i++) order.push(i);
+    order.sort(function(a, b){ return h[b] - h[a]; });
+    var acc = new Float32Array(W * H).fill(1), to = new Int32Array(W * H).fill(-1);
+    var nb = [[-1,-1],[0,-1],[1,-1],[-1,0],[1,0],[-1,1],[0,1],[1,1]];
+    for (var k = 0; k < order.length; k++) {
+      var idx = order[k], x0 = idx % W, y0 = Math.floor(idx / W), best = -1, bd = h[idx];
+      for (var q = 0; q < 8; q++) {
+        var xx = x0 + nb[q][0], yy = y0 + nb[q][1];
+        if (xx < 0 || yy < 0 || xx >= W || yy >= H) continue;
+        var j = yy * W + xx;
+        if (h[j] < bd) { bd = h[j]; best = j; }
+      }
+      to[idx] = best;
+      if (best >= 0) acc[best] += acc[idx];
+    }
+
+    var img = new ImageData(W, H), px = img.data, thr = 45, az = Math.PI * 1.25, alt = Math.PI / 4;
+    for (y = 0; y < H; y++) for (x = 0; x < W; x++) {
+      var id = y * W + x, z = h[id];
+      var xl = h[y * W + Math.max(0, x - 1)], xr = h[y * W + Math.min(W - 1, x + 1)];
+      var yu = h[Math.max(0, y - 1) * W + x], yd = h[Math.min(H - 1, y + 1) * W + x];
+      var dzdx = (xr - xl) * 6, dzdy = (yd - yu) * 6;
+      var slope = Math.atan(Math.sqrt(dzdx * dzdx + dzdy * dzdy)), asp = Math.atan2(dzdy, -dzdx);
+      var shade = Math.cos(alt) * Math.cos(slope) + Math.sin(alt) * Math.sin(slope) * Math.cos(az - asp);
+      shade = Math.max(0.25, Math.min(1, shade));
+      var r, g, b;
+      if (z < 0.35) { r = 86; g = 124; b = 80; }
+      else if (z < 0.6) { r = 62; g = 104; b = 72; }
+      else if (z < 0.8) { r = 128; g = 132; b = 108; }
+      else { r = 226; g = 232; b = 230; }
+      r *= shade; g *= shade; b *= shade;
+      if (Math.floor(z * 24) !== Math.floor(xr * 24) || Math.floor(z * 24) !== Math.floor(yd * 24)) { r *= 0.82; g *= 0.82; b *= 0.82; }
+      if (acc[id] > thr) {
+        var t = Math.min(1, (acc[id] - thr) / 400);
+        r = r * (1 - t) + 58 * t; g = g * (1 - t) + 140 * t; b = b * (1 - t) + 190 * t;
+      }
+      var p = id * 4;
+      px[p] = r; px[p + 1] = g; px[p + 2] = b; px[p + 3] = 255;
+    }
+    var off = document.createElement('canvas');
+    off.width = W; off.height = H;
+    off.getContext('2d').putImageData(img, 0, 0);
+    cv.width = 960; cv.height = 540;
+    var c2 = cv.getContext('2d');
+    c2.imageSmoothingEnabled = true;
+    c2.drawImage(off, 0, 0, 960, 540);
+  })();
+
+  /* Research steps */
+  var steps = [
+    'Monsoon rainfall and temperature set how much water enters the catchment each season, and how much that changes from year to year.',
+    'Forest composition and community forest management control evapotranspiration, the water that trees and soils return to the atmosphere.',
+    'Recharge depends on how water infiltrates the soil beneath the forest. Changes in vegetation can change that infiltration.',
+    'Springs are the water sources many hill communities rely on. Their persistence depends on recharge and on storage through the dry season.',
+    'The decision-relevant question is whether local supply stays reliable through the dry season. That is what planners and forest managers need to know.'
+  ];
+  var nodes = document.querySelectorAll('.node'), out = document.getElementById('stepText');
+  function show(i){
+    nodes.forEach(function(n, j){ n.setAttribute('aria-pressed', String(i === j)); });
+    out.textContent = steps[i];
+    out.dataset.step = i;
+  }
+  nodes.forEach(function(n){
+    n.addEventListener('click', function(){ show(+n.dataset.step); });
+    n.addEventListener('keydown', function(e){
+      var i = +out.dataset.step || 0;
+      if (e.key === 'ArrowRight' || e.key === 'ArrowDown') { e.preventDefault(); show(Math.min(i + 1, steps.length - 1)); nodes[Math.min(i + 1, steps.length - 1)].focus(); }
+      if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { e.preventDefault(); show(Math.max(i - 1, 0)); nodes[Math.max(i - 1, 0)].focus(); }
+    });
+  });
+  show(0);
+
+  /* Project filter and detail dialog */
+  var chips = document.querySelectorAll('#projects [data-filter]');
+  var cards = document.querySelectorAll('.project');
+  chips.forEach(function(c){
+    c.addEventListener('click', function(){
+      var f = c.dataset.filter;
+      chips.forEach(function(x){ x.setAttribute('aria-pressed', String(x === c)); });
+      cards.forEach(function(card){
+        card.hidden = !(f === 'all' || card.dataset.cat.split(' ').indexOf(f) !== -1);
+      });
+    });
+  });
+  var pd = document.getElementById('projectDialog');
+  cards.forEach(function(card){
+    card.addEventListener('click', function(){
+      document.getElementById('pdTitle').textContent = card.dataset.title;
+      document.getElementById('pdTags').textContent = card.dataset.tags;
+      var list = document.getElementById('pdBody');
+      list.innerHTML = '';
+      card.dataset.body.split('|').forEach(function(line){
+        var li = document.createElement('li'); li.textContent = line; list.appendChild(li);
+      });
+      pd.showModal ? pd.showModal() : pd.setAttribute('open', '');
+    });
+  });
+  pd.querySelector('[data-close]').addEventListener('click', function(){ pd.close ? pd.close() : pd.removeAttribute('open'); });
+  pd.addEventListener('click', function(e){ if (e.target === pd) pd.close(); });
+
+  /* Timeline controls */
+  var tl = document.querySelectorAll('#timeline details');
+  document.getElementById('expandAll').addEventListener('click', function(){ tl.forEach(function(d){ d.open = true; }); });
+  document.getElementById('collapseAll').addEventListener('click', function(){ tl.forEach(function(d){ d.open = false; }); });
+
+  /* Publications chart */
+  var items = document.querySelectorAll('#pubList .item');
+  var years = [2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026];
+  var counts = {};
+  items.forEach(function(it){ var y = it.dataset.year; counts[y] = (counts[y] || 0) + 1; });
+  var svg = document.getElementById('yearChart');
+  var NS = 'http://www.w3.org/2000/svg';
+  var max = Math.max.apply(null, years.map(function(y){ return counts[y] || 0; })) || 1;
+  var left = 40, base = 210, top = 20, cw = 720 - left - 20, bw = cw / years.length;
+  for (var g = 0; g <= max; g++) {
+    var yy = base - (g / max) * (base - top);
+    var ln = document.createElementNS(NS, 'line');
+    ln.setAttribute('x1', left); ln.setAttribute('x2', 720 - 20); ln.setAttribute('y1', yy); ln.setAttribute('y2', yy);
+    ln.setAttribute('class', 'grid'); svg.appendChild(ln);
+    var lbl = document.createElementNS(NS, 'text');
+    lbl.setAttribute('x', left - 10); lbl.setAttribute('y', yy + 4); lbl.setAttribute('text-anchor', 'end');
+    lbl.textContent = g; svg.appendChild(lbl);
+  }
+  years.forEach(function(y, i){
+    var c = counts[y] || 0;
+    var h = (c / max) * (base - top);
+    var r = document.createElementNS(NS, 'rect');
+    r.setAttribute('x', left + i * bw + bw * 0.18); r.setAttribute('width', bw * 0.64);
+    r.setAttribute('y', base - h); r.setAttribute('height', Math.max(h, 0));
+    r.setAttribute('rx', 6); r.setAttribute('class', 'bar');
+    r.setAttribute('tabindex', '0'); r.setAttribute('role', 'button');
+    r.setAttribute('aria-label', y + ': ' + c + (c === 1 ? ' item' : ' items') + '. Show in list');
+    var tt = document.createElementNS(NS, 'title'); tt.textContent = y + ': ' + c + (c === 1 ? ' item' : ' items'); r.appendChild(tt);
+    function pick(){ filterYear(String(y)); }
+    r.addEventListener('click', pick);
+    r.addEventListener('keydown', function(e){ if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); } });
+    svg.appendChild(r);
+    var t = document.createElementNS(NS, 'text');
+    t.setAttribute('x', left + i * bw + bw / 2); t.setAttribute('y', base + 22); t.setAttribute('text-anchor', 'middle');
+    t.textContent = y; svg.appendChild(t);
+    if (c) {
+      var v = document.createElementNS(NS, 'text');
+      v.setAttribute('x', left + i * bw + bw / 2); v.setAttribute('y', base - h - 8); v.setAttribute('text-anchor', 'middle');
+      v.setAttribute('fill', css('--ink')); v.textContent = c; svg.appendChild(v);
+    }
+  });
+
+  /* Publications filter and search */
+  var kindBtns = document.querySelectorAll('#publications [data-kind]');
+  var search = document.getElementById('pubSearch'), empty = document.getElementById('pubEmpty');
+  var kind = 'all', yearFilter = null;
+  function applyPubs(){
+    var q = search.value.trim().toLowerCase(), shown = 0;
+    items.forEach(function(it){
+      var okKind = kind === 'all' || it.dataset.kind === kind;
+      var okYear = !yearFilter || it.dataset.year === yearFilter;
+      var okText = !q || it.dataset.text.indexOf(q) !== -1 || it.textContent.toLowerCase().indexOf(q) !== -1;
+      it.hidden = !(okKind && okYear && okText);
+      if (!it.hidden) shown++;
+    });
+    empty.style.display = shown ? 'none' : 'block';
+  }
+  function filterYear(y){
+    yearFilter = (yearFilter === y) ? null : y;
+    search.value = '';
+    applyPubs();
+    document.getElementById('pubList').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+  }
+  kindBtns.forEach(function(b){
+    b.addEventListener('click', function(){
+      kind = b.dataset.kind; yearFilter = null;
+      kindBtns.forEach(function(x){ x.setAttribute('aria-pressed', String(x === b)); });
+      applyPubs();
+    });
+  });
+  search.addEventListener('input', function(){ yearFilter = null; applyPubs(); });
+
+  /* Skills filter */
+  var skillSearch = document.getElementById('skillSearch'), skillEmpty = document.getElementById('skillEmpty');
+  var skillChips = document.querySelectorAll('#skills .chip');
+  skillSearch.addEventListener('input', function(){
+    var q = skillSearch.value.trim().toLowerCase(), shown = 0;
+    skillChips.forEach(function(c){
+      var ok = !q || c.textContent.toLowerCase().indexOf(q) !== -1;
+      c.style.display = ok ? '' : 'none';
+      if (ok) shown++;
+    });
+    skillEmpty.style.display = shown ? 'none' : 'block';
+  });
+
+  /* Copy buttons: citation, BibTeX, references */
+  var status = document.getElementById('copyStatus');
+  var bibText = '@article{kandel2026forest,\n  author  = {Kandel, Tejendra and Zhang, Ruoyu and Band, Lawrence E.},\n  title   = {Forest composition controls on water security in Nepal\'s Middle Hills},\n  journal = {Ecohydrology},\n  year    = {2026},\n  doi     = {10.1002/eco.70292}\n}';
+  var apaText = document.getElementById('citeBox').textContent;
+  function copy(text, label){
+    try {
+      navigator.clipboard.writeText(text).then(
+        function(){ status.textContent = label + ' copied.'; },
+        function(){ status.textContent = 'Copy is blocked here. Select the text to copy it.'; });
+    } catch (e) { status.textContent = 'Copy is blocked here. Select the text to copy it.'; }
+  }
+  document.getElementById('copyApa').addEventListener('click', function(){ copy(apaText, 'Citation'); });
+  document.getElementById('copyBib').addEventListener('click', function(){ copy(bibText, 'BibTeX'); });
+  document.querySelectorAll('[data-copy]').forEach(function(b){
+    b.addEventListener('click', function(){
+      var old = b.textContent;
+      try {
+        navigator.clipboard.writeText(b.dataset.copy).then(
+          function(){ b.textContent = 'Copied'; setTimeout(function(){ b.textContent = old; }, 1400); },
+          function(){ b.textContent = 'Blocked'; setTimeout(function(){ b.textContent = old; }, 1400); });
+      } catch (e) { b.textContent = 'Blocked'; setTimeout(function(){ b.textContent = old; }, 1400); }
+    });
+  });
+
+  /* Jump dialog and "/" shortcut */
+  var jd = document.getElementById('jumpDialog'), jumpInput = document.getElementById('jumpInput');
+  var jumpLinks = document.querySelectorAll('#jumpList a');
+  function openJump(){ jumpInput.value = ''; jumpLinks.forEach(function(a){ a.parentNode.style.display = ''; }); jd.showModal ? jd.showModal() : jd.setAttribute('open', ''); jumpInput.focus(); }
+  document.getElementById('jumpBtn').addEventListener('click', openJump);
+  addEventListener('keydown', function(e){
+    if (e.key === '/' && !/input|textarea/i.test(document.activeElement.tagName) && !jd.open && !pd.open) { e.preventDefault(); openJump(); }
+  });
+  jumpInput.addEventListener('input', function(){
+    var q = jumpInput.value.trim().toLowerCase();
+    jumpLinks.forEach(function(a){ a.parentNode.style.display = !q || a.textContent.toLowerCase().indexOf(q) !== -1 ? '' : 'none'; });
+  });
+  jd.addEventListener('click', function(e){ if (e.target === jd) jd.close(); });
+  jumpLinks.forEach(function(a){ a.addEventListener('click', function(){ jd.close ? jd.close() : jd.removeAttribute('open'); }); });
+
+  /* Highlight the section in view */
+  var links = document.querySelectorAll('nav a');
+  var secs = Array.prototype.map.call(links, function(a){ return document.querySelector(a.getAttribute('href')); });
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting) links.forEach(function(a){ a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id); });
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    secs.forEach(function(s){ if (s) io.observe(s); });
+  }
+})();
+</script>
+</body>
+</html>
