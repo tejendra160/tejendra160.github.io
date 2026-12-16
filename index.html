@@ -350,7 +350,7 @@ footer{padding:40px 0 70px;border-top:1px solid var(--line);color:var(--muted);f
   <div class="wrap">
     <div class="map-wrap" role="region" aria-label="Illustrative watershed map with links to sections">
       <img class="map-img" src="figs/nepal-map.jpg" alt="Satellite relief map of Nepal, with the Middle Hills and the high Himalaya to the north" loading="lazy">
-      <span class="map-credit">Map: add source credit here</span>
+      <span class="map-credit">Map source: ICIMOD</span>
       <button class="hot" type="button" data-go="research" style="left:46%;top:50%"><span class="dot"><svg viewBox="0 0 24 24"><path d="M12 3C12 3 6 10 6 14a6 6 0 0 0 12 0c0-4-6-11-6-11z"/></svg></span><span class="lab">Research</span></button>
       <button class="hot" type="button" data-go="skills" style="left:17%;top:42%"><span class="dot"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg></span><span class="lab">Skills</span></button>
       <button class="hot" type="button" data-go="paper" style="left:34%;top:56%"><span class="dot"><svg viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/></svg></span><span class="lab">Featured paper</span></button>
@@ -1266,16 +1266,18 @@ footer{padding:40px 0 70px;border-top:1px solid var(--line);color:var(--muted);f
   L.control.layers({ 'Satellite': sat, 'Terrain': terrain }, null, { collapsed: false }).addTo(map);
   var sites = [
     { name: 'Northern Virginia data center study', project: 'Data center impact on water (ongoing project)', status: 'Ongoing', lat: 39.013758, lon: -77.467508, color: '#c2702a' },
-    { name: 'Sundarijal Watershed, Kathmandu, Nepal', project: 'Completed project', status: 'Completed', lat: 27.787717, lon: 85.423572, color: '#2c5a4c' },
-    { name: 'Sharadha Khola Watershed, Salyan, Nepal', project: 'Is Forest Recovery Drying Out the Mid-Hills? Disentangling Climate and Community Forestry Effects on Streamflow in Nepal', status: 'Ongoing', lat: 28.385, lon: 82.2215, color: '#1b6d89', paper: true },
-    { name: 'Jhimrukh Khola Watershed, Pyuthan, Nepal', project: 'Springsheds analysis and mapping the change in the spring flow', status: 'Ongoing', lat: 28.147922, lon: 82.915372, color: '#5aa469' }
+    
+    { name: 'Sharadha Khola Watershed, Salyan, Nepal', project: 'Is Forest Recovery Drying Out the Mid-Hills? Disentangling Climate and Community Forestry Effects on Streamflow in Nepal', status: 'Ongoing', lat: 28.385, lon: 82.2215, color: '#1b6d89' },
+    { name: 'Jhimrukh Khola Watershed, Pyuthan, Nepal', project: 'Springsheds analysis and mapping the change in the spring flow', status: 'Ongoing', lat: 28.147922, lon: 82.915372, color: '#5aa469' },
+    { name: 'Sundarijal Watershed, Kathmandu, Nepal', project: "Kandel, T., Zhang, R., & Band, L. E. (2026). Forest composition controls on water security in Nepal's Middle Hills. Ecohydrology.", status: 'Completed', lat: 27.787717, lon: 85.423572, color: '#2c5a4c', paper: true }
   ];
   var row = document.getElementById('siteRow');
   var meta = [
     { short: "Northern Virginia", country: "USA", icon: "<svg viewBox='0 0 24 24'><rect x='3' y='4' width='18' height='6' rx='1'/><rect x='3' y='14' width='18' height='6' rx='1'/><path d='M7 7h.01M7 17h.01'/></svg>" },
-    { short: "Sundarijal Watershed", country: "Nepal", icon: "<svg viewBox='0 0 24 24'><path d='M3 21V9l6-4 6 4v12'/><path d='M15 21V12h6v9'/><path d='M3 21h18'/></svg>" },
+    
     { short: "Sharadha Khola", country: "Nepal", icon: "<svg viewBox='0 0 24 24'><path d='M12 3l6 9h-4l4 6H6l4-6H6z'/><path d='M12 18v3'/></svg>" },
-    { short: "Jhimrukh Khola", country: "Nepal", icon: "<svg viewBox='0 0 24 24'><path d='M12 3C12 3 6 10 6 14a6 6 0 0 0 12 0c0-4-6-11-6-11z'/></svg>" }
+    { short: "Jhimrukh Khola", country: "Nepal", icon: "<svg viewBox='0 0 24 24'><path d='M12 3C12 3 6 10 6 14a6 6 0 0 0 12 0c0-4-6-11-6-11z'/></svg>" },
+    { short: "Sundarijal Watershed", country: "Nepal", icon: "<svg viewBox='0 0 24 24'><path d='M3 21V9l6-4 6 4v12'/><path d='M15 21V12h6v9'/><path d='M3 21h18'/></svg>" }
   ];
   var bounds = [];
   sites.forEach(function(s, idx){
