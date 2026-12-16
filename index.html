@@ -222,6 +222,12 @@ footer{padding:40px 0 70px;border-top:1px solid var(--line);color:var(--muted);f
 .hot:focus-visible .dot{outline:3px solid #fff;outline-offset:3px}
 .map-note{margin-top:12px;color:var(--muted);font-size:14px}
 .map-card{margin-top:18px;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px 22px;display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.fig-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:start}
+@media (max-width:860px){.fig-grid{grid-template-columns:1fr}}
+.fig{margin:0}
+.fig img{width:100%;height:auto;display:block;border-radius:14px;border:1px solid var(--line);background:#fff}
+.fig figcaption{color:var(--muted);font-size:14px;margin-top:12px}
+.fig .credit{display:block;font-size:11px;margin-top:4px;opacity:.8}
 .map-card h3{font-size:26px}
 .map-card p{margin:4px 0 0;color:var(--muted)}
 @keyframes hotbob{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
@@ -278,7 +284,7 @@ footer{padding:40px 0 70px;border-top:1px solid var(--line);color:var(--muted);f
 <main id="top">
 
 <div class="hero">
-  <canvas id="rain" aria-hidden="true"></canvas>
+  
   <div class="wrap">
     <p class="eyebrow">Ph.D. candidate · University of Virginia</p>
     <div class="hero-id"><img class="avatar" src="figs/profile.jpg" alt="Portrait of Tejendra Kandel"><h1>Tejendra Kandel</h1></div>
@@ -366,6 +372,17 @@ footer{padding:40px 0 70px;border-top:1px solid var(--line);color:var(--muted);f
       <button class="node" type="button" data-step="4" aria-pressed="false">Water security</button>
     </div>
     <div class="panel" id="stepText" aria-live="polite"></div>
+
+    <div class="fig-grid" style="margin-top:34px">
+      <figure class="fig">
+        <img src="figs/mid-hill-landscape.png" alt="Illustration of a Middle Hills catchment with forested ridges, terraced farms and villages on the slopes, and a river along the valley floor." loading="lazy">
+        <figcaption>A conceptual Middle Hills catchment: forest on the ridges, terraced farms and villages on the slopes, and a river at the valley floor.</figcaption>
+      </figure>
+      <figure class="fig">
+        <img src="figs/study-area-ge.png" alt="Satellite view of a study area in the Middle Hills, with a meandering river, terraced farmland, forest and villages on the surrounding slopes." loading="lazy">
+        <figcaption>Study area seen from above: terraced farmland, forest and villages along a meandering river valley.<span class="credit">Image: Google Earth</span></figcaption>
+      </figure>
+    </div>
 
     <div class="themes">
       <div class="card">
@@ -518,17 +535,14 @@ footer{padding:40px 0 70px;border-top:1px solid var(--line);color:var(--muted);f
     <div class="timeline" id="timeline">
       
       <details class="step" open>
-        <summary><strong>Ph.D. Graduate Research Assistant (GRA), Larry Band Research Group</strong><span class="when">Fall 2022 to Spring 2025</span></summary>
-        <div class="body"><p>University of Virginia, Charlottesville.</p><ul><li>Designed a geodatabase tracing data center and power plant water demand to the rivers they draw from.</li><li>Modified and debugged the C/C++ RHESSys hydrologic model.</li><li>Ran and validated 1,000+ HPC simulations for forest-water experiments.</li><li>Containerized research software with Docker and Singularity for reproducible results.</li><li>Managed spatial databases and presented results through dashboards for non-specialist audiences.</li></ul></div>
+        <summary><strong>Ph.D. Dissertation, Larry Band Research Group</strong><span class="when">Fall 2022 to present</span></summary>
+        <div class="body"><p>University of Virginia, Charlottesville.</p><p><strong>Main dissertation:</strong> Dynamic Integrated Socio-Environmental Systems (DISES) project, NSF-funded. Examines water security and forest-water interactions to address community problems in Nepal's Middle Hills.</p><ul><li>Forest-water interaction research: modeling how forest composition and climate shape streamflow, groundwater recharge and spring persistence.</li></ul><p><strong>Secondary work:</strong></p><ul><li>Designed a geodatabase tracing data center and power plant water demand to the rivers they draw from.</li><li>Modified and debugged the C/C++ RHESSys hydrologic model.</li><li>Ran and validated 1,000+ HPC simulations for forest-water experiments.</li><li>Containerized research software with Docker and Singularity for reproducible results.</li><li>Managed spatial databases and presented results through dashboards for non-specialist audiences.</li></ul></div>
       </details>
       <details class="step">
         <summary><strong>Young Professional, UNOOSA</strong><span class="when">May 2025 to present</span></summary>
         <div class="body"><p>Water-Related Challenges and Space-Based Solutions, Vienna, Austria.</p><ul><li>Apply satellite-derived data to monitor water resources.</li><li>Present findings to government and NGO stakeholders in plain language.</li></ul></div>
       </details>
-      <details class="step">
-        <summary><strong>Dynamic Integrated Socio-Environmental Systems (DISES) project</strong><span class="when">Fall 2022 to present</span></summary>
-        <div class="body"><p>NSF-funded project, USA.</p><ul><li>Forest-water interaction research: modeling how forest composition and climate shape streamflow, groundwater recharge and spring persistence in Nepal's Middle Hills.</li></ul></div>
-      </details>
+      
       <details class="step">
         <summary><strong>Graduate Teaching Assistant (GTA), Water Resource Engineering, Remote Sensing and GIS</strong><span class="when">Fall 2022 to Spring 2025</span></summary>
         <div class="body"><p>University of Virginia, Charlottesville.</p><ul><li>GIS Methods (Fall 2022).</li><li>Water Resource Engineering (Spring 2023, 2024, 2025).</li><li>GIS: Watershed Resilience (Fall 2023).</li><li>Led GIS and hydrological-modeling labs and helped students troubleshoot Python workflows and model errors.</li></ul></div>
@@ -763,7 +777,7 @@ footer{padding:40px 0 70px;border-top:1px solid var(--line);color:var(--muted);f
   toTop.addEventListener('click', function(){ scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); });
 
   /* Rain animation in the hero */
-  var canvas = document.getElementById('rain'), ctx = canvas.getContext('2d');
+  var canvas = document.getElementById('rain'), ctx = canvas ? canvas.getContext('2d') : null;
   var W = 0, H = 0, drops = [], dpr = Math.min(devicePixelRatio || 1, 2);
   function css(name){ return getComputedStyle(root).getPropertyValue(name).trim() || '#888'; }
   function resize(){
@@ -807,9 +821,93 @@ footer{padding:40px 0 70px;border-top:1px solid var(--line);color:var(--muted);f
     ctx.globalAlpha = 1;
     if (!reduce) requestAnimationFrame(frame);
   }
-  resize();
-  frame();
-  addEventListener('resize', resize);
+  /* Hero scene: water flows from uphill down a river path past forest, grass and houses */
+  (function(){
+    var cv = document.getElementById('rain');
+    if (!cv) return;
+    var c = cv.getContext('2d'), W = 0, H = 0, dpr = Math.min(devicePixelRatio || 1, 2), trees = [], grass = [], houses = [], parts = [];
+    function col(n){ return getComputedStyle(root).getPropertyValue(n).trim() || '#888'; }
+    function rnd(a, b){ return a + Math.random() * (b - a); }
+    function slopeY(x){ return H * (0.30 + 0.62 * (x / W)); }
+    function river(t){ return [W * (0.08 + 0.84 * t + 0.03 * Math.sin(t * 9)), H * (0.14 + 0.78 * t)]; }
+    function build(){
+      var r = cv.getBoundingClientRect();
+      W = r.width; H = r.height;
+      cv.width = W * dpr; cv.height = H * dpr;
+      c.setTransform(dpr, 0, 0, dpr, 0, 0);
+      trees = []; grass = []; houses = []; parts = [];
+      var nT = Math.max(10, Math.floor(W / 50));
+      for (var i = 0; i < nT; i++) {
+        var x = rnd(0.03, 0.97) * W;
+        trees.push({ x: x, y: Math.min(slopeY(x) + rnd(0.04 * H, 0.2 * H), H * 0.98), s: rnd(0.8, 1.2), round: Math.random() < 0.5 });
+      }
+      for (var g = 0; g < Math.floor(W / 12); g++) { var gx = rnd(0, W); grass.push({ x: gx, y: slopeY(gx) + rnd(0.02 * H, 0.3 * H) }); }
+      [0.2, 0.46, 0.7].forEach(function(t, k){
+        var p = river(t);
+        houses.push({ x: p[0] + (k % 2 ? -44 : 36), y: p[1] + 6 });
+      });
+      for (var j = 0; j < 30; j++) parts.push({ t: Math.random(), v: rnd(0.0018, 0.0035), off: rnd(-6, 6) });
+    }
+    function drawRidges(){
+      c.globalAlpha = 0.16; c.fillStyle = col('--forest'); c.beginPath(); c.moveTo(0, H * 0.5);
+      [[0.1, 0.22], [0.26, 0.08], [0.42, 0.24], [0.6, 0.05], [0.78, 0.2], [0.92, 0.1], [1, 0.22]].forEach(function(p){ c.lineTo(p[0] * W, H * p[1]); });
+      c.lineTo(W, H * 0.5); c.closePath(); c.fill();
+    }
+    function drawHill(){
+      c.globalAlpha = 0.22; c.fillStyle = col('--forest'); c.beginPath(); c.moveTo(0, slopeY(0));
+      for (var x = 0; x <= W; x += 10) c.lineTo(x, slopeY(x));
+      c.lineTo(W, H); c.lineTo(0, H); c.closePath(); c.fill();
+    }
+    function drawTrees(){
+      trees.slice().sort(function(a, b){ return a.y - b.y; }).forEach(function(tr){
+        var s = 15 * tr.s;
+        c.globalAlpha = 0.6; c.fillStyle = col('--muted');
+        c.fillRect(tr.x - 2, tr.y - s * 0.3, 4, s * 0.4);
+        c.globalAlpha = 0.8; c.fillStyle = col('--forest');
+        c.beginPath();
+        if (tr.round) c.arc(tr.x, tr.y - s * 0.8, s * 0.5, 0, Math.PI * 2);
+        else { c.moveTo(tr.x, tr.y - s * 1.5); c.lineTo(tr.x + s * 0.5, tr.y - s * 0.3); c.lineTo(tr.x - s * 0.5, tr.y - s * 0.3); c.closePath(); }
+        c.fill();
+      });
+    }
+    function drawGrass(){
+      c.globalAlpha = 0.55; c.strokeStyle = col('--forest'); c.lineWidth = 1.3;
+      grass.forEach(function(gr){
+        for (var j = -1; j <= 1; j++) { c.beginPath(); c.moveTo(gr.x + j * 3, gr.y); c.lineTo(gr.x + j * 5, gr.y - 8); c.stroke(); }
+      });
+    }
+    function drawHouses(){
+      houses.forEach(function(h){
+        c.globalAlpha = 0.95;
+        c.fillStyle = col('--surface'); c.fillRect(h.x - 11, h.y - 14, 22, 14);
+        c.fillStyle = col('--ember'); c.beginPath(); c.moveTo(h.x - 14, h.y - 14); c.lineTo(h.x, h.y - 26); c.lineTo(h.x + 14, h.y - 14); c.closePath(); c.fill();
+        c.fillStyle = col('--water'); c.fillRect(h.x - 3, h.y - 8, 6, 8);
+      });
+    }
+    function drawRiver(){
+      c.globalAlpha = 0.5; c.strokeStyle = col('--water'); c.lineWidth = Math.max(6, W * 0.016); c.lineCap = 'round';
+      c.beginPath();
+      for (var i = 0; i <= 80; i++) { var p = river(i / 80); if (i === 0) c.moveTo(p[0], p[1]); else c.lineTo(p[0], p[1]); }
+      c.stroke();
+    }
+    function drawFlow(){
+      c.globalAlpha = 0.9; c.fillStyle = '#ffffff';
+      parts.forEach(function(q){
+        if (!reduce) { q.t += q.v; if (q.t > 1) { q.t = 0; q.v = rnd(0.0018, 0.0035); q.off = rnd(-6, 6); } }
+        var p = river(q.t);
+        c.beginPath(); c.arc(p[0] + q.off, p[1] - q.off * 0.4, 2.4, 0, Math.PI * 2); c.fill();
+      });
+    }
+    function frame(){
+      if (!W) return;
+      c.clearRect(0, 0, W, H);
+      drawRidges(); drawHill(); drawTrees(); drawGrass(); drawRiver(); drawHouses(); drawFlow();
+      c.globalAlpha = 1;
+      if (!reduce) requestAnimationFrame(frame);
+    }
+    build(); frame();
+    addEventListener('resize', function(){ build(); if (reduce) frame(); });
+  })();
 
   /* Count-up statistics */
   var counters = document.querySelectorAll('[data-count]');
