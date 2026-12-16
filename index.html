@@ -228,6 +228,10 @@ footer{padding:40px 0 70px;border-top:1px solid var(--line);color:var(--muted);f
 .fig img{width:100%;height:auto;display:block;border-radius:14px;border:1px solid var(--line);background:#fff}
 .fig figcaption{color:var(--muted);font-size:14px;margin-top:12px}
 .fig .credit{display:block;font-size:11px;margin-top:4px;opacity:.8}
+.study-map{height:480px;border-radius:18px;border:1px solid var(--line);margin-top:26px;overflow:hidden;box-shadow:0 24px 60px -34px rgba(0,0,0,.45)}
+.site-pin span{display:block;width:26px;height:26px;border-radius:50%;border:3px solid #fff;box-shadow:0 6px 14px rgba(0,0,0,.35)}
+.leaflet-popup-content{font-family:var(--body);font-size:14px;line-height:1.45}
+@media (max-width:640px){.study-map{height:360px}}
 .map-card h3{font-size:26px}
 .map-card p{margin:4px 0 0;color:var(--muted)}
 @keyframes hotbob{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
@@ -253,6 +257,8 @@ footer{padding:40px 0 70px;border-top:1px solid var(--line);color:var(--muted);f
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
 </head>
 <body>
 
@@ -352,6 +358,16 @@ footer{padding:40px 0 70px;border-top:1px solid var(--line);color:var(--muted);f
       </div>
       
     </div>
+  </div>
+</section>
+
+<section id="study">
+  <div class="wrap">
+    <p class="eyebrow">Study sites</p>
+    <h2>Study Sites</h2>
+    <p class="lede">Select a marker or a site name to zoom to that study area. Use the layer control on the map to switch between satellite, terrain and street views.</p>
+    <div class="study-map" id="studyMap" role="region" aria-label="Interactive map of study sites"></div>
+    <div class="chips" id="siteChips" style="margin-top:18px"></div>
   </div>
 </section>
 
@@ -1228,6 +1244,38 @@ footer{padding:40px 0 70px;border-top:1px solid var(--line);color:var(--muted);f
     }, { rootMargin: '-45% 0px -50% 0px' });
     secs.forEach(function(s){ if (s) io.observe(s); });
   }
+})();
+</script>
+<script>
+(function(){
+  var el = document.getElementById('studyMap');
+  if (!el || !window.L) return;
+  var sat = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', { maxZoom: 19, attribution: 'Tiles &copy; Esri, Maxar, Earthstar Geographics, and the GIS User Community' });
+  var terrain = L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png', { maxZoom: 17, attribution: 'Map data &copy; OpenStreetMap contributors, SRTM | Style &copy; OpenTopoMap (CC-BY-SA)' });
+  var map = L.map(el, { layers: [sat] });
+  L.control.layers({ 'Satellite': sat, 'Terrain': terrain }, null, { collapsed: false }).addTo(map);
+  var sites = [
+    { name: 'Northern Virginia data center study', project: 'Data center impact on water (ongoing project)', status: 'Ongoing', lat: 39.013758, lon: -77.467508, color: '#c2702a' },
+    { name: 'Sundarijal Watershed, Kathmandu, Nepal', project: 'Completed project', status: 'Completed', lat: 27.787717, lon: 85.423572, color: '#2c5a4c' },
+    { name: 'Sharadha Khola Watershed, Salyan, Nepal', project: 'Is Forest Recovery Drying Out the Mid-Hills? Disentangling Climate and Community Forestry Effects on Streamflow in Nepal', status: 'Ongoing', lat: 28.385, lon: 82.2215, color: '#1b6d89', paper: true },
+    { name: 'Jhimrukh Khola Watershed, Pyuthan, Nepal', project: 'Springsheds analysis and mapping the change in the spring flow', status: 'Ongoing', lat: 28.147922, lon: 82.915372, color: '#5aa469' }
+  ];
+  var chips = document.getElementById('siteChips');
+  var bounds = [];
+  sites.forEach(function(s){
+    bounds.push([s.lat, s.lon]);
+    var icon = L.divIcon({ className: 'site-pin', html: '<span style="background:' + s.color + '"></span>', iconSize: [26, 26], iconAnchor: [13, 13] });
+    var m = L.marker([s.lat, s.lon], { icon: icon, title: s.name, keyboard: true }).addTo(map);
+    var html = '<strong>' + s.name + '</strong><br>' + s.project + '<br><em>' + s.status + '</em>' + (s.paper ? '<br><a href="https://doi.org/10.1002/eco.70292" target="_blank" rel="noopener">Read the featured paper (DOI)</a>' : '');
+    m.bindPopup(html);
+    var zoomTo = function(){ map.flyTo([s.lat, s.lon], 10, { duration: 1.2 }); m.openPopup(); };
+    m.on('click', zoomTo);
+    var b = document.createElement('button');
+    b.className = 'chip'; b.type = 'button'; b.textContent = s.name;
+    b.addEventListener('click', zoomTo);
+    chips.appendChild(b);
+  });
+  map.fitBounds(L.latLngBounds(bounds), { padding: [40, 40], maxZoom: 5 });
 })();
 </script>
 </body>
