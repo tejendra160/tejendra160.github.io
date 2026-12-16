@@ -231,7 +231,17 @@ footer{padding:40px 0 70px;border-top:1px solid var(--line);color:var(--muted);f
 .study-map{height:480px;border-radius:18px;border:1px solid var(--line);margin-top:26px;overflow:hidden;box-shadow:0 24px 60px -34px rgba(0,0,0,.45)}
 .site-pin span{display:block;width:26px;height:26px;border-radius:50%;border:3px solid #fff;box-shadow:0 6px 14px rgba(0,0,0,.35)}
 .leaflet-popup-content{font-family:var(--body);font-size:14px;line-height:1.45}
-@media (max-width:640px){.study-map{height:360px}}
+.site-pin span{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;border:4px solid #fff;box-shadow:0 8px 18px rgba(0,0,0,.45);font-weight:700;font-size:15px;color:#fff;font-family:var(--body)}
+.leaflet-control-layers{background:rgba(255,255,255,.5)!important;font-size:15px;font-weight:600;padding:4px 8px;line-height:1.25;color:#17221e}
+.leaflet-control-layers label{margin:2px 0}
+.site-row{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:0 0 4px}
+.site-btn{display:flex;align-items:center;gap:12px;background:var(--surface);border:3px solid var(--c);border-radius:16px;padding:12px 14px;text-align:left;font:inherit;color:var(--ink);cursor:pointer;transition:transform .15s ease,box-shadow .15s ease}
+.site-btn:hover,.site-btn:focus-visible{transform:translateY(-2px);box-shadow:0 12px 24px -14px var(--c)}
+.site-btn svg{width:34px;height:34px;flex-shrink:0;stroke:var(--c);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.site-btn b{display:block;font-size:15px;line-height:1.25}
+.site-btn small{display:block;color:var(--muted);font-size:12px;font-family:var(--mono)}
+@media (max-width:860px){.site-row{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:640px){.study-map{height:360px}.site-row{grid-template-columns:1fr}}
 .map-card h3{font-size:26px}
 .map-card p{margin:4px 0 0;color:var(--muted)}
 @keyframes hotbob{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
@@ -365,9 +375,9 @@ footer{padding:40px 0 70px;border-top:1px solid var(--line);color:var(--muted);f
   <div class="wrap">
     <p class="eyebrow">Study sites</p>
     <h2>Study Sites</h2>
-    <p class="lede">Select a marker or a site name to zoom to that study area. Use the layer control on the map to switch between satellite, terrain and street views.</p>
+    <div class="site-row" id="siteRow"></div>
     <div class="study-map" id="studyMap" role="region" aria-label="Interactive map of study sites"></div>
-    <div class="chips" id="siteChips" style="margin-top:18px"></div>
+    
   </div>
 </section>
 
@@ -1260,20 +1270,27 @@ footer{padding:40px 0 70px;border-top:1px solid var(--line);color:var(--muted);f
     { name: 'Sharadha Khola Watershed, Salyan, Nepal', project: 'Is Forest Recovery Drying Out the Mid-Hills? Disentangling Climate and Community Forestry Effects on Streamflow in Nepal', status: 'Ongoing', lat: 28.385, lon: 82.2215, color: '#1b6d89', paper: true },
     { name: 'Jhimrukh Khola Watershed, Pyuthan, Nepal', project: 'Springsheds analysis and mapping the change in the spring flow', status: 'Ongoing', lat: 28.147922, lon: 82.915372, color: '#5aa469' }
   ];
-  var chips = document.getElementById('siteChips');
+  var row = document.getElementById('siteRow');
+  var meta = [
+    { short: "Northern Virginia", country: "USA", icon: "<svg viewBox='0 0 24 24'><rect x='3' y='4' width='18' height='6' rx='1'/><rect x='3' y='14' width='18' height='6' rx='1'/><path d='M7 7h.01M7 17h.01'/></svg>" },
+    { short: "Sundarijal Watershed", country: "Nepal", icon: "<svg viewBox='0 0 24 24'><path d='M3 21V9l6-4 6 4v12'/><path d='M15 21V12h6v9'/><path d='M3 21h18'/></svg>" },
+    { short: "Sharadha Khola", country: "Nepal", icon: "<svg viewBox='0 0 24 24'><path d='M12 3l6 9h-4l4 6H6l4-6H6z'/><path d='M12 18v3'/></svg>" },
+    { short: "Jhimrukh Khola", country: "Nepal", icon: "<svg viewBox='0 0 24 24'><path d='M12 3C12 3 6 10 6 14a6 6 0 0 0 12 0c0-4-6-11-6-11z'/></svg>" }
+  ];
   var bounds = [];
-  sites.forEach(function(s){
+  sites.forEach(function(s, idx){
+    var mt = meta[idx];
     bounds.push([s.lat, s.lon]);
-    var icon = L.divIcon({ className: 'site-pin', html: '<span style="background:' + s.color + '"></span>', iconSize: [26, 26], iconAnchor: [13, 13] });
+    var icon = L.divIcon({ className: 'site-pin', html: '<span style="background:' + s.color + '">' + (idx + 1) + '</span>', iconSize: [34, 34], iconAnchor: [17, 17] });
     var m = L.marker([s.lat, s.lon], { icon: icon, title: s.name, keyboard: true }).addTo(map);
     var html = '<strong>' + s.name + '</strong><br>' + s.project + '<br><em>' + s.status + '</em>' + (s.paper ? '<br><a href="https://doi.org/10.1002/eco.70292" target="_blank" rel="noopener">Read the featured paper (DOI)</a>' : '');
     m.bindPopup(html);
-    var zoomTo = function(){ map.flyTo([s.lat, s.lon], 10, { duration: 1.2 }); m.openPopup(); };
+    var zoomTo = function(){ map.flyTo([s.lat, s.lon], 5, { duration: 1.2 }); m.openPopup(); };
     m.on('click', zoomTo);
     var b = document.createElement('button');
-    b.className = 'chip'; b.type = 'button'; b.textContent = s.name;
+    b.className = 'site-btn'; b.type = 'button'; b.style.setProperty('--c', s.color); b.innerHTML = mt.icon + '<span><b>' + mt.short + '</b><small>' + mt.country + ' · ' + s.status.toLowerCase() + '</small></span>';
     b.addEventListener('click', zoomTo);
-    chips.appendChild(b);
+    row.appendChild(b);
   });
   map.fitBounds(L.latLngBounds(bounds), { padding: [40, 40], maxZoom: 5 });
 })();
