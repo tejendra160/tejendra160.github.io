@@ -73,6 +73,9 @@ nav a.active,nav a:hover{color:var(--ink);border-bottom-color:var(--ember)}
 .hero canvas{position:absolute;inset:0;width:100%;height:100%;z-index:0}
 .hero .wrap{position:relative;z-index:1}
 .hero h1{font-size:clamp(46px,8vw,86px);margin:10px 0 14px;letter-spacing:-.01em}
+.hero-id{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.avatar{width:124px;height:124px;border-radius:50%;object-fit:cover;border:4px solid var(--surface);box-shadow:0 12px 30px -14px rgba(0,0,0,.45);flex-shrink:0}
+.side-photo{width:100%;height:auto;border-radius:14px;display:block;margin-bottom:18px}
 .hero .role{font-size:19px;color:var(--forest);font-weight:500;margin:0 0 18px}
 .hero .lede{font-size:18px;max-width:58ch}
 .hero .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
@@ -266,7 +269,7 @@ footer{padding:40px 0 70px;border-top:1px solid var(--line);color:var(--muted);f
       </ul>
     </nav>
     <div class="tools">
-      <button class="pill" id="jumpBtn" type="button" aria-haspopup="dialog">Jump to <kbd>/</kbd></button>
+      
       <button class="pill" id="themeBtn" type="button" aria-label="Switch between light and dark theme">Dark mode</button>
     </div>
   </div>
@@ -278,7 +281,7 @@ footer{padding:40px 0 70px;border-top:1px solid var(--line);color:var(--muted);f
   <canvas id="rain" aria-hidden="true"></canvas>
   <div class="wrap">
     <p class="eyebrow">Ph.D. candidate · University of Virginia</p>
-    <h1>Tejendra Kandel</h1>
+    <div class="hero-id"><img class="avatar" src="figs/profile.jpg" alt="Portrait of Tejendra Kandel"><h1>Tejendra Kandel</h1></div>
     <p class="role">Water Resources Engineer, Eco-Hydrologist and Geospatial Analyst</p>
     <p class="lede">I study how forests, climate and land use shape the water that mountain communities depend on, and I build the geospatial tools and models that turn that science into planning decisions.</p>
     <div class="actions">
@@ -293,8 +296,8 @@ footer{padding:40px 0 70px;border-top:1px solid var(--line);color:var(--muted);f
 <div class="wrap">
   <div class="stats" aria-label="Highlights">
     <div class="card stat"><div class="n" data-count="7">7</div><div class="l">years of GIS and remote sensing work, since 2019</div></div>
-    <div class="card stat"><div class="n" data-count="1000" data-suffix="+">1,000+</div><div class="l">HPC model simulations validated</div></div>
-    <div class="card stat"><div class="n" data-count="3">3</div><div class="l">peer-reviewed publications, including Ecohydrology (2026)</div></div>
+    
+    <div class="card stat"><div class="n" data-count="3">3</div><div class="l">peer-reviewed publications</div></div>
     <div class="card stat"><div class="n" data-count="17">17</div><div class="l">conferences, workshops and training events</div></div>
   </div>
 </div>
@@ -309,12 +312,13 @@ footer{padding:40px 0 70px;border-top:1px solid var(--line);color:var(--muted);f
       <p>Before his doctoral work, he earned a B.E. in Geomatics Engineering from Tribhuvan University, Nepal, and worked as a remote sensing and GIS analyst. He teaches GIS and hydrological modeling and is committed to mentoring students from underrepresented backgrounds. His broader goal is to advance climate science at the science-policy interface, in support of socially just and resilient adaptation for vulnerable mountain communities.</p>
     </div>
     <aside class="facts card" aria-label="Quick facts">
+      
       <dl>
         <div><dt>Doctoral advisor</dt><dd>Prof. Lawrence Band, University of Virginia</dd></div>
-        <div><dt>Study region</dt><dd>Nepal's Middle Hills and Himalayan catchments</dd></div>
-        <div><dt>Core methods</dt><dd>RHESSys, HEC-RAS, HEC-HMS, remote sensing, machine learning</dd></div>
-        <div><dt>Current role</dt><dd>Young Professional, UNOOSA, Water-Related Challenges and Space-Based Solutions</dd></div>
-        <div><dt>Email</dt><dd><a href="mailto:hjh7hp@virginia.edu">hjh7hp@virginia.edu</a></dd></div>
+        <div><dt>Study region</dt><dd>Nepal's Middle Hills and Himalayan catchments; USA (data center impacts on water)</dd></div>
+        <div><dt>Core Methods</dt><dd>RHESSys, HEC-RAS, HEC-HMS, remote sensing, machine learning</dd></div>
+        <div><dt>Current Role</dt><dd>Research Assistant, Larry Band Research Group, University of Virginia<br>Young Professional, UNOOSA, Water-Related Challenges and Space-Based Solutions</dd></div>
+        <div><dt>Email</dt><dd><a href="mailto:hjh7hp@virginia.edu">hjh7hp@virginia.edu</a><br><a href="mailto:tejendra160@gmail.com">tejendra160@gmail.com</a></dd></div>
       </dl>
     </aside>
   </div>
@@ -340,7 +344,7 @@ footer{padding:40px 0 70px;border-top:1px solid var(--line);color:var(--muted);f
         <h3 id="miTitle"></h3>
         <p id="miText"></p>
       </div>
-      <a class="btn primary" id="miGo" href="#top">Go to section</a>
+      
     </div>
   </div>
 </section>
@@ -348,8 +352,8 @@ footer{padding:40px 0 70px;border-top:1px solid var(--line);color:var(--muted);f
 <section id="research">
   <div class="wrap">
     <p class="eyebrow">Research</p>
-    <h2>How water moves through a forested catchment</h2>
-    <p class="lede">Select each step to see how it connects to the next. Use the arrow keys after focusing the row to move through them.</p>
+    <h2>How Water Moves Through a Forested Catchment</h2>
+    
     <div class="flow" role="group" aria-label="Watershed processes">
       <button class="node" type="button" data-step="0" aria-pressed="true">Climate variability</button>
       <span class="arrow" aria-hidden="true">→</span>
@@ -365,19 +369,19 @@ footer{padding:40px 0 70px;border-top:1px solid var(--line);color:var(--muted);f
 
     <div class="themes">
       <div class="card">
-        <h3>Ecohydrological modeling</h3>
+        <h3>Ecohydrological Modeling</h3>
         <p class="lede">Process-based simulation with RHESSys, including source-code changes, sensitivity and uncertainty analysis, and validation on HPC systems.</p>
       </div>
       <div class="card">
-        <h3>Remote sensing</h3>
+        <h3>Remote Sensing</h3>
         <p class="lede">Landsat, Sentinel, multispectral and SAR imagery for land cover, surface water, and drought assessment.</p>
       </div>
       <div class="card">
-        <h3>Water demand and infrastructure</h3>
+        <h3>Water Demand and Infrastructure</h3>
         <p class="lede">Geodatabases that trace data centers and power plants to the rivers they draw from, supporting water-use accounting.</p>
       </div>
       <div class="card">
-        <h3>Science for decisions</h3>
+        <h3>Science for Decisions</h3>
         <p class="lede">Indicators, maps and dashboards that help planners, managers and non-specialist stakeholders act on the results.</p>
       </div>
     </div>
@@ -387,7 +391,7 @@ footer{padding:40px 0 70px;border-top:1px solid var(--line);color:var(--muted);f
 <section id="paper">
   <div class="wrap">
     <p class="eyebrow">Latest publication</p>
-    <h2>Featured paper</h2>
+    <h2>Featured Paper</h2>
     <div class="paper">
       <div class="card">
         <p class="journal">Ecohydrology · Special Issue · Open Access · First published 6 November 2026</p>
@@ -427,9 +431,9 @@ footer{padding:40px 0 70px;border-top:1px solid var(--line);color:var(--muted);f
 <section id="projects">
   <div class="wrap">
     <p class="eyebrow">Projects</p>
-    <h2>Research, modeling and applied GIS</h2>
+    <h2>Research, Modeling, Remote Sensing and GIS</h2>
     <div class="toolbar">
-      <p class="lede">Filter by type of work, then select a project for details.</p>
+      
       <div class="chips" role="group" aria-label="Filter projects">
         <button class="chip" type="button" data-filter="all" aria-pressed="true">All</button>
         <button class="chip" type="button" data-filter="modeling" aria-pressed="false">Modeling</button>
@@ -441,61 +445,61 @@ footer{padding:40px 0 70px;border-top:1px solid var(--line);color:var(--muted);f
     <div class="projects" id="projectGrid">
       <button class="card project" type="button" data-cat="gis modeling" data-title="Data center and power plant water demand" data-tags="Current, ArcGIS, NHD" data-body="An ArcGIS geodatabase of water demand and consumption for data centers and power plants. A nearest-neighbor spatial search traces each facility to its specific withdrawal river, supporting Scope 1 and Scope 2 water-use accounting.|Built on the NHD flowline network.|Designed to link facility-level demand to the water sources that supply it.">
         <div class="tags"><span class="tag">Current</span><span class="tag">ArcGIS</span><span class="tag">NHD</span></div>
-        <h3>Data center and power plant water demand</h3>
+        <h3>Data Center and Power Plant Water Demand</h3>
         <p>An ArcGIS geodatabase that traces each facility to its withdrawal river for Scope 1 and 2 water-use accounting.</p>
         <span class="open">Open details →</span>
       </button>
       <button class="card project" type="button" data-cat="modeling" data-title="RHESSys model development and debugging" data-tags="RHESSys, C/C++" data-body="Modifying and debugging the C/C++ source code of the RHESSys hydrologic model.|Reproducing issues and testing updated process representations before changes are merged.|Working closely with the research group to keep changes reliable.">
         <div class="tags"><span class="tag">RHESSys</span><span class="tag">C/C++</span></div>
-        <h3>RHESSys model development and debugging</h3>
+        <h3>RHESSys Model Development and Debugging</h3>
         <p>Reproducing issues and testing process changes in the C/C++ source before they are merged.</p>
         <span class="open">Open details →</span>
       </button>
       <button class="card project" type="button" data-cat="modeling" data-title="1,000+ HPC simulation validation" data-tags="HPC, Sensitivity" data-body="Running and validating large HPC ensembles of model simulations.|Applying sensitivity and uncertainty analysis to check model behavior.|Checking results before sharing them with collaborators.">
         <div class="tags"><span class="tag">HPC</span><span class="tag">Sensitivity</span></div>
-        <h3>1,000+ HPC simulation validation</h3>
+        <h3>1,000+ HPC Simulation Validation</h3>
         <p>Large ensemble runs with sensitivity and uncertainty analysis, checked before any results are shared.</p>
         <span class="open">Open details →</span>
       </button>
       <button class="card project" type="button" data-cat="gis modeling" data-title="Reproducible research software" data-tags="Docker, Singularity" data-body="Containerized research software with Docker and Singularity.|Verified to run consistently across macOS, Linux and HPC platforms.|Keeps results reproducible for collaborators and reviewers.">
         <div class="tags"><span class="tag">Docker</span><span class="tag">Singularity</span></div>
-        <h3>Reproducible research software</h3>
+        <h3>Reproducible Research Software</h3>
         <p>Containers that run the same way on laptops, Linux servers and HPC clusters.</p>
         <span class="open">Open details →</span>
       </button>
       <button class="card project" type="button" data-cat="modeling remote hazard" data-title="Forest and water security in the Middle Hills" data-tags="Nepal, Forests" data-body="Ecohydrological modeling of how forest composition and climate shape streamflow, groundwater recharge and spring resilience.|Published in Ecohydrology in 2026.|Framed around decision-relevant indicators for local water planning.">
         <div class="tags"><span class="tag">Nepal</span><span class="tag">Forests</span></div>
-        <h3>Forest and water security in the Middle Hills</h3>
+        <h3>Forest and Water Security in the Middle Hills</h3>
         <p>How forest composition and climate shape streamflow, groundwater recharge and spring resilience.</p>
         <span class="open">Open details →</span>
       </button>
       <button class="card project" type="button" data-cat="remote" data-title="Satellite data for water resource monitoring" data-tags="Remote sensing, UNOOSA" data-body="Applying satellite-derived data to monitor water resources.|Presenting findings to government and NGO stakeholders in plain language.|Part of the UNOOSA Water-Related Challenges programme, from 2025.">
         <div class="tags"><span class="tag">Remote sensing</span><span class="tag">UNOOSA</span></div>
-        <h3>Satellite data for water resource monitoring</h3>
+        <h3>Satellite Data for Water Resource Monitoring</h3>
         <p>Turning satellite-derived data into briefings for government and NGO stakeholders.</p>
         <span class="open">Open details →</span>
       </button>
       <button class="card project" type="button" data-cat="hazard remote" data-title="Landslide susceptibility, Baglung District" data-tags="Machine learning, Hazards" data-body="Mapping landslide susceptibility with a machine learning approach.|Case study in Baglung District, Nepal.|Published in the Nepalese Journal of Geoinformatics (2022).">
         <div class="tags"><span class="tag">Machine learning</span><span class="tag">Hazards</span></div>
-        <h3>Landslide susceptibility, Baglung District</h3>
+        <h3>Landslide Susceptibility, Baglung District</h3>
         <p>A machine learning approach to mapping where landslides are most likely.</p>
         <span class="open">Open details →</span>
       </button>
       <button class="card project" type="button" data-cat="hazard remote" data-title="Agricultural drought vulnerability, Gaindakot" data-tags="Drought, Landsat, Sentinel" data-body="Assessed agricultural drought with remote sensing, machine learning and GIS.|Fully funded by Gaindakot Municipality.|Carried out between 2019 and 2020.">
         <div class="tags"><span class="tag">Drought</span><span class="tag">Landsat, Sentinel</span></div>
-        <h3>Agricultural drought vulnerability, Gaindakot</h3>
+        <h3>Agricultural Drought Vulnerability, Gaindakot</h3>
         <p>Remote sensing, machine learning and GIS for a fully funded municipal assessment.</p>
         <span class="open">Open details →</span>
       </button>
       <button class="card project" type="button" data-cat="remote gis" data-title="Agricultural land pooling, Gandaki Province" data-tags="Drone, DGPS" data-body="Assessed agricultural land pooling using GNSS technologies and GIS software.|Used drone and DGPS instruments for accurate mapping and analysis.|Carried out in 2021.">
         <div class="tags"><span class="tag">Drone</span><span class="tag">DGPS</span></div>
-        <h3>Agricultural land pooling, Gandaki Province</h3>
+        <h3>Agricultural Land Pooling, Gandaki Province</h3>
         <p>Drone and DGPS mapping of land pooling, with GIS analysis.</p>
         <span class="open">Open details →</span>
       </button>
       <button class="card project" type="button" data-cat="remote hazard" data-title="Surface water quality from satellite signatures" data-tags="Water quality, ML" data-body="A prototype model that links satellite multispectral signatures to water quality parameters.|Supported by GIS analysis and field verification.|Published in the Technical Journal (2019).">
         <div class="tags"><span class="tag">Water quality</span><span class="tag">ML</span></div>
-        <h3>Surface water quality from satellite signatures</h3>
+        <h3>Surface Water Quality from Satellite Signatures</h3>
         <p>Linking multispectral signatures to water quality, with field verification.</p>
         <span class="open">Open details →</span>
       </button>
@@ -506,26 +510,27 @@ footer{padding:40px 0 70px;border-top:1px solid var(--line);color:var(--muted);f
 <section id="experience">
   <div class="wrap">
     <p class="eyebrow">Experience</p>
-    <h2>Work and training timeline</h2>
+    <h2>Work and Training Timeline</h2>
     <div class="tl-controls">
       <button class="pill" type="button" id="expandAll">Expand all</button>
       <button class="pill" type="button" id="collapseAll">Collapse all</button>
     </div>
     <div class="timeline" id="timeline">
+      
       <details class="step" open>
+        <summary><strong>Ph.D. Graduate Research Assistant (GRA), Larry Band Research Group</strong><span class="when">Fall 2022 to Spring 2025</span></summary>
+        <div class="body"><p>University of Virginia, Charlottesville.</p><ul><li>Designed a geodatabase tracing data center and power plant water demand to the rivers they draw from.</li><li>Modified and debugged the C/C++ RHESSys hydrologic model.</li><li>Ran and validated 1,000+ HPC simulations for forest-water experiments.</li><li>Containerized research software with Docker and Singularity for reproducible results.</li><li>Managed spatial databases and presented results through dashboards for non-specialist audiences.</li></ul></div>
+      </details>
+      <details class="step">
         <summary><strong>Young Professional, UNOOSA</strong><span class="when">May 2025 to present</span></summary>
         <div class="body"><p>Water-Related Challenges and Space-Based Solutions, Vienna, Austria.</p><ul><li>Apply satellite-derived data to monitor water resources.</li><li>Present findings to government and NGO stakeholders in plain language.</li></ul></div>
       </details>
       <details class="step">
-        <summary><strong>Ph.D. Research Assistant, Larry Band Research Group</strong><span class="when">Fall 2022 to present</span></summary>
-        <div class="body"><p>University of Virginia, Charlottesville.</p><ul><li>Designing a geodatabase of data center and power plant water demand.</li><li>Modifying and debugging the C/C++ RHESSys hydrologic model.</li><li>Running and validating 1,000+ HPC simulations.</li><li>Containerizing research software with Docker and Singularity.</li><li>Managing spatial databases and presenting results through dashboards.</li></ul></div>
-      </details>
-      <details class="step">
         <summary><strong>Dynamic Integrated Socio-Environmental Systems (DISES) project</strong><span class="when">Fall 2022 to present</span></summary>
-        <div class="body"><p>NSF-funded project, USA.</p></div>
+        <div class="body"><p>NSF-funded project, USA.</p><ul><li>Forest-water interaction research: modeling how forest composition and climate shape streamflow, groundwater recharge and spring persistence in Nepal's Middle Hills.</li></ul></div>
       </details>
       <details class="step">
-        <summary><strong>Teaching Assistant, Water Resource Engineering and GIS</strong><span class="when">Fall 2022 to Spring 2025</span></summary>
+        <summary><strong>Graduate Teaching Assistant (GTA), Water Resource Engineering, Remote Sensing and GIS</strong><span class="when">Fall 2022 to Spring 2025</span></summary>
         <div class="body"><p>University of Virginia, Charlottesville.</p><ul><li>GIS Methods (Fall 2022).</li><li>Water Resource Engineering (Spring 2023, 2024, 2025).</li><li>GIS: Watershed Resilience (Fall 2023).</li><li>Led GIS and hydrological-modeling labs and helped students troubleshoot Python workflows and model errors.</li></ul></div>
       </details>
       <details class="step">
@@ -550,15 +555,7 @@ footer{padding:40px 0 70px;border-top:1px solid var(--line);color:var(--muted);f
 
 <section id="publications">
   <div class="wrap">
-    <p class="eyebrow">Publications and presentations</p>
-    <h2>Output by year</h2>
-    <p class="lede">Hover or focus a bar to see the count. Every bar links to the list below.</p>
-    <div class="card chart-wrap">
-      <svg class="chart" id="yearChart" viewBox="0 0 720 260" role="img" aria-label="Bar chart of publications and presentations by year"></svg>
-      <div class="legend"><span>Bars count publications and conference items by year, 2019 to 2026.</span></div>
-    </div>
-
-    <h2 style="margin-top:56px">Publications and conferences</h2>
+    <h2>Publications and Conferences</h2>
     <div class="tabs" role="group" aria-label="Filter by type">
       <button class="chip" type="button" data-kind="all" aria-pressed="true">All</button>
       <button class="chip" type="button" data-kind="pub" aria-pressed="false">Publications</button>
@@ -596,35 +593,35 @@ footer{padding:40px 0 70px;border-top:1px solid var(--line);color:var(--muted);f
 <section id="skills">
   <div class="wrap">
     <p class="eyebrow">Skills</p>
-    <h2>Tools and methods</h2>
-    <input class="search" id="skillSearch" type="search" placeholder="Filter skills, for example RHESSys or Docker" aria-label="Filter skills" style="margin-top:14px">
-    <p class="empty" id="skillEmpty" style="margin-top:14px">No skill matches that filter.</p>
+    <h2>Tools and Methods</h2>
+    
+    
     <div class="skill-group">
-      <h3>Hydrologic modeling</h3>
+      <h3>Hydrologic Modeling</h3>
       <div class="chips"><span class="chip">RHESSys (source modification)</span><span class="chip">HEC-RAS</span><span class="chip">HEC-HMS</span><span class="chip">PC SWMM</span><span class="chip">SWAT</span><span class="chip">i-Tree Hydro</span><span class="chip">HydroCAD</span></div>
     </div>
     <div class="skill-group">
-      <h3>GIS and remote sensing</h3>
+      <h3>GIS and Remote Sensing</h3>
       <div class="chips"><span class="chip">ArcGIS Pro</span><span class="chip">ArcMap</span><span class="chip">ArcGIS Arcade</span><span class="chip">Feature Manipulation Engine (FME)</span><span class="chip">QGIS</span><span class="chip">GRASS GIS</span><span class="chip">ENVI</span><span class="chip">PIX4D</span><span class="chip">ERDAS Imagine</span><span class="chip">JOSM and OpenStreetMap</span><span class="chip">Google Earth Engine</span><span class="chip">Multispectral and SAR analysis</span></div>
     </div>
     <div class="skill-group">
-      <h3>Field survey</h3>
+      <h3>Field Survey</h3>
       <div class="chips"><span class="chip">Total station</span><span class="chip">Handheld GPS</span><span class="chip">DGPS</span><span class="chip">Drone (UAV) mapping</span></div>
     </div>
     <div class="skill-group">
-      <h3>Programming and data</h3>
+      <h3>Programming and Data</h3>
       <div class="chips"><span class="chip">Python (PyTorch, NumPy, Pandas, Rasterio, GeoPandas, Scikit-learn, TensorFlow, OpenCV)</span><span class="chip">C/C++</span><span class="chip">R</span><span class="chip">JavaScript</span><span class="chip">REST APIs</span><span class="chip">Spatial database management</span><span class="chip">Geospatial QA/QC</span><span class="chip">NetCDF</span><span class="chip">GeoTIFF</span><span class="chip">Shapefile</span><span class="chip">GeoJSON</span><span class="chip">KML</span></div>
     </div>
     <div class="skill-group">
-      <h3>Statistics and uncertainty</h3>
+      <h3>Statistics and Uncertainty</h3>
       <div class="chips"><span class="chip">Sensitivity and uncertainty analysis</span><span class="chip">PCA</span><span class="chip">Morris method</span><span class="chip">Time-series analysis</span><span class="chip">Statistical modeling</span></div>
     </div>
     <div class="skill-group">
-      <h3>HPC, cloud and deployment</h3>
+      <h3>HPC, Cloud and Deployment</h3>
       <div class="chips"><span class="chip">Linux</span><span class="chip">SLURM (UVA Rivanna HPC)</span><span class="chip">Bash</span><span class="chip">Docker</span><span class="chip">Singularity</span><span class="chip">Git and GitHub</span><span class="chip">AWS</span><span class="chip">GCP</span><span class="chip">Azure</span></div>
     </div>
     <div class="skill-group">
-      <h3>Communication and service</h3>
+      <h3>Communication and Service</h3>
       <div class="chips"><span class="chip">Dashboards for non-specialist audiences</span><span class="chip">Teaching GIS and hydrological modeling</span><span class="chip">Mentoring students</span><span class="chip">Community outreach and workshop organization</span></div>
     </div>
   </div>
@@ -634,7 +631,7 @@ footer{padding:40px 0 70px;border-top:1px solid var(--line);color:var(--muted);f
   <div class="wrap two">
     <div>
       <p class="eyebrow">Recognition</p>
-      <h2>Awards and honors</h2>
+      <h2>Awards and Honors</h2>
       <ul class="plain">
         <li><span class="yr">2026</span> Graduate Public Fellow, University of Virginia</li>
         <li><span class="yr">2026/27</span> Departmental Fellowship, University of Virginia</li>
@@ -663,9 +660,15 @@ footer{padding:40px 0 70px;border-top:1px solid var(--line);color:var(--muted);f
 <section id="references">
   <div class="wrap">
     <p class="eyebrow">References</p>
-    <h2>Professional references</h2>
-    <p class="lede">Please contact my references by email. Each card can be copied with one click.</p>
+    <h2>Professional References</h2>
+    
     <div class="refs">
+      <article class="card ref">
+        <h3>Prof. Lawrence E. Band</h3>
+        <p class="role">University of Virginia, Charlottesville, VA</p>
+        <p class="mail">leb3t@virginia.edu</p>
+        <div class="btn-row"><button class="btn" type="button" data-copy="leb3t@virginia.edu">Copy email</button></div>
+      </article>
       <article class="card ref">
         <h3>Prof. Howard E. Epstein</h3>
         <p class="role">University of Virginia, Charlottesville, VA</p>
@@ -685,7 +688,7 @@ footer{padding:40px 0 70px;border-top:1px solid var(--line);color:var(--muted);f
         <div class="btn-row"><button class="btn" type="button" data-copy="jlg7h@virginia.edu">Copy email</button></div>
       </article>
     </div>
-    <p class="advisor">Main advisor: Prof. Lawrence Band, University of Virginia.</p>
+    
   </div>
 </section>
 
@@ -693,7 +696,7 @@ footer{padding:40px 0 70px;border-top:1px solid var(--line);color:var(--muted);f
   <div class="wrap contact">
     <p class="eyebrow">Contact</p>
     <p class="big">Let's talk about water, forests and data.</p>
-    <p class="lede">Open to collaborations, research questions and conversations about water planning in mountain regions.</p>
+    <p class="lede">Open to collaborations, research questions and conversations about water planning in mountain regions, and about how data centers affect water and energy use.</p>
     <div class="chips" style="margin-top:22px">
       <a class="btn primary" href="mailto:hjh7hp@virginia.edu">hjh7hp@virginia.edu</a>
       <a class="btn" href="mailto:tejendra160@gmail.com">tejendra160@gmail.com</a>
@@ -848,7 +851,7 @@ footer{padding:40px 0 70px;border-top:1px solid var(--line);color:var(--muted);f
       if (mapInfo[key]) {
         document.getElementById('miTitle').textContent = mapInfo[key][0];
         document.getElementById('miText').textContent = mapInfo[key][1];
-        document.getElementById('miGo').setAttribute('href', '#' + key);
+        
         miCard.hidden = false;
       }
       if (target) target.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
@@ -997,7 +1000,7 @@ footer{padding:40px 0 70px;border-top:1px solid var(--line);color:var(--muted);f
   var years = [2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026];
   var counts = {};
   items.forEach(function(it){ var y = it.dataset.year; counts[y] = (counts[y] || 0) + 1; });
-  var svg = document.getElementById('yearChart');
+  var svg = document.getElementById('yearChart') || document.createElementNS('http://www.w3.org/2000/svg', 'svg');
   var NS = 'http://www.w3.org/2000/svg';
   var max = Math.max.apply(null, years.map(function(y){ return counts[y] || 0; })) || 1;
   var left = 40, base = 210, top = 20, cw = 720 - left - 20, bw = cw / years.length;
@@ -1067,7 +1070,7 @@ footer{padding:40px 0 70px;border-top:1px solid var(--line);color:var(--muted);f
   /* Skills filter */
   var skillSearch = document.getElementById('skillSearch'), skillEmpty = document.getElementById('skillEmpty');
   var skillChips = document.querySelectorAll('#skills .chip');
-  skillSearch.addEventListener('input', function(){
+  if (skillSearch) skillSearch.addEventListener('input', function(){
     var q = skillSearch.value.trim().toLowerCase(), shown = 0;
     skillChips.forEach(function(c){
       var ok = !q || c.textContent.toLowerCase().indexOf(q) !== -1;
@@ -1105,7 +1108,7 @@ footer{padding:40px 0 70px;border-top:1px solid var(--line);color:var(--muted);f
   var jd = document.getElementById('jumpDialog'), jumpInput = document.getElementById('jumpInput');
   var jumpLinks = document.querySelectorAll('#jumpList a');
   function openJump(){ jumpInput.value = ''; jumpLinks.forEach(function(a){ a.parentNode.style.display = ''; }); jd.showModal ? jd.showModal() : jd.setAttribute('open', ''); jumpInput.focus(); }
-  document.getElementById('jumpBtn').addEventListener('click', openJump);
+  
   addEventListener('keydown', function(e){
     if (e.key === '/' && !/input|textarea/i.test(document.activeElement.tagName) && !jd.open && !pd.open) { e.preventDefault(); openJump(); }
   });
